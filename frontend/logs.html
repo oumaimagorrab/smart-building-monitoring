@@ -1,121 +1,357 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Building Monitoring | Consultation</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>SmartBuilding | Recherche des logs</title>
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
-<body>
+
+<!-- Les deux classes permettent de réutiliser la sidebar/topbar de la page importation -->
+<body class="import-page logs-page">
 
 <div class="container">
 
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
     <aside class="sidebar">
-        <h2>Smart<span>Building</span></h2>
+
+        <!-- Logo -->
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="18" rx="1"/>
+                    <path d="M9 21v-4h6v4"/>
+                    <path d="M8 7h2M14 7h2M8 11h2M14 11h2"/>
+                </svg>
+            </div>
+            <div>
+                <h2>Smart<span>Building</span></h2>
+                <small>MONITORING PLATFORM</small>
+            </div>
+        </div>
+
+        <!-- Sélecteur de campus -->
+        <div class="campus-selector">
+            <div class="campus-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V8l7-5 7 5v13"/>
+                    <path d="M9 21v-6h6v6"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Campus intelligent</strong>
+                <small>Espace de supervision</small>
+            </div>
+            <span class="campus-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </span>
+        </div>
+
+        <p class="sidebar-label">ESPACE DE GESTION</p>
 
         <nav>
-            <a href="index.html">📤 Importation</a>
-            <a href="#">📊 Dashboard</a>
-            <a href="history.html">📋 Historique</a>
-            <a href="logs.html" class="active">🔍 Recherche des logs</a>
-            <a href="#">⚙️ Paramètres</a>
+            <a href="index.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/>
+                        <path d="M5 21h14"/>
+                    </svg>
+                </span>
+                Importation
+            </a>
+
+            <a href="#">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                </span>
+                Dashboard
+            </a>
+
+            <a href="history.html" target="_self">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 3"/>
+                    </svg>
+                </span>
+                Historique
+            </a>
+
+            <a href="logs.html" target="_self" class="active">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </span>
+                Recherche des logs
+            </a>
+
+            <a href="settings.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/>
+                        <path d="M2 14h4M10 8h4M18 16h4"/>
+                    </svg>
+                </span>
+                Paramètres
+            </a>
         </nav>
 
-        <div class="sidebar-footer">
-            Monitoring IoT
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>Système opérationnel</strong>
+                    <small>Environnement de démonstration</small>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="footer-iot">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="2"/>
+                        <path d="M7.5 7.5a6.4 6.4 0 0 0 0 9"/><path d="M16.5 7.5a6.4 6.4 0 0 1 0 9"/>
+                        <path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8"/><path d="M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>
+                    </svg>
+                    Monitoring IoT
+                </span>
+                <span class="footer-expand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+                        <path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+                    </svg>
+                </span>
+            </div>
         </div>
+
     </aside>
 
+
+    <!-- =========================================
+         CONTENU PRINCIPAL
+    ========================================== -->
     <main class="main-content">
 
+        <!-- Barre supérieure -->
         <header class="topbar">
-            <div>
-                <h1>Consultation des logs</h1>
-                <p>Consultez et recherchez les données de vos capteurs intelligents.</p>
+
+            <div class="breadcrumb">
+                <span class="breadcrumb-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V8l7-5 7 5v13"/>
+                        <path d="M9 21v-6h6v6"/>
+                    </svg>
+                </span>
+                <span>Espace de gestion</span>
+                <span class="breadcrumb-sep">/</span>
+                <strong>Recherche des logs</strong>
             </div>
 
-            <div class="user-info">
-                <span>Administrateur</span>
-                <div class="avatar">A</div>
+            <div class="topbar-right">
+                <span class="demo-status">
+                    <i></i> Démonstration
+                </span>
+
+                <span class="notification-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                </span>
+
+                <div class="user-avatar">OG</div>
+
+                <div class="user-details">
+                    <strong>Oumaima Gorrab</strong>
+                    <small>Administratrice</small>
+                </div>
             </div>
+
         </header>
 
-        <section class="welcome">
-            <h2>Recherche des logs</h2>
-            <p>
-                Consultez les données enregistrées dans Elasticsearch
-                et filtrez-les selon vos besoins.
-            </p>
-        </section>
 
-        <section class="upload-card">
+        <!-- Contenu de la page -->
+        <div class="page-content">
 
-            <div class="card-header">
+            <div class="page-heading">
                 <div>
-                    <h3>Filtres de recherche</h3>
-                    <p>Recherchez les logs par capteur, zone ou type.</p>
+                    <span class="eyebrow">SMART BUILDING MONITORING</span>
+                    <h1>Consultation des logs</h1>
+                    <p>Consultez et recherchez les données enregistrées dans Elasticsearch.</p>
                 </div>
-                <span class="file-icon">🔍</span>
             </div>
 
-            <div class="filters-container">
-                <input type="text" id="sensorFilter"
-                       placeholder="Rechercher par capteur">
 
-                <input type="text" id="zoneFilter"
-                       placeholder="Rechercher par zone">
+            <!-- Carte des filtres -->
+            <section class="upload-card logs-filter-card">
 
-                <input type="text" id="typeFilter"
-                       placeholder="Type de log">
+                <div class="card-header">
+                    <div>
+                        <h3>Filtrer les données</h3>
+                        <p>Affinez votre recherche par capteur, zone ou type de mesure.</p>
+                    </div>
 
-                <button id="searchBtn">Rechercher</button>
-                <button id="resetBtn">Réinitialiser</button>
-            </div>
-
-        </section>
-
-        <section class="upload-card">
-
-            <div class="card-header">
-                <div>
-                    <h3>Liste des logs</h3>
-                    <p>Logs récupérés depuis Elasticsearch.</p>
+                    <span class="card-header-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/>
+                            <path d="M2 14h4M10 8h4M18 16h4"/>
+                        </svg>
+                    </span>
                 </div>
-                <span class="file-icon">📋</span>
-            </div>
 
-            <p id="message"></p>
+                <div class="logs-filters">
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Capteur</th>
-                            <th>Zone</th>
-                            <th>Type</th>
-                            <th>Température</th>
-                            <th>Humidité</th>
-                            <th>CO2</th>
-                        </tr>
-                    </thead>
+                    <div class="filter-field logs-search-field">
+                        <label for="logSearch">Recherche générale</label>
+                        <input type="search" id="logSearch" maxlength="200"
+                               placeholder="Ex. : senser 5, salle 5">
+                    </div>
 
-                    <tbody id="logsTable">
-                        <tr>
-                            <td colspan="7">Chargement des logs...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <div class="filter-field">
+                        <label for="sensorFilter">Identifiant du capteur</label>
+                        <input
+                            type="text"
+                            id="sensorFilter"
+                            maxlength="200"
+                            placeholder="Ex. : senser 5"
+                        >
+                    </div>
 
-        </section>
+                    <div class="filter-field">
+                        <label for="zoneFilter">Zone</label>
+                        <input type="search" id="zoneFilter" maxlength="200" placeholder="Ex. : salle 5">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="statusFilter">Statut</label>
+                        <select id="statusFilter">
+                            <option value="">Tous les statuts</option>
+                            <option value="normal">Normal</option>
+                            <option value="warning">Alerte</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" id="searchBtn">
+                            <span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="7"/>
+                                    <path d="m21 21-4.3-4.3"/>
+                                </svg>
+                            </span>
+                            Rechercher
+                        </button>
+
+                        <button type="button" id="resetBtn">
+                            <span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/>
+                                    <path d="M21 3v5h-5"/>
+                                    <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/>
+                                    <path d="M3 21v-5h5"/>
+                                </svg>
+                            </span>
+                            Réinitialiser
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Carte des résultats -->
+            <section class="upload-card logs-results-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Logs enregistrés</h3>
+                        <p>Mesures collectées par les capteurs du bâtiment.</p>
+                    </div>
+
+                    <span class="format-badge" id="totalBadge">0 résultats</span>
+                </div>
+
+
+                <!-- Message (chargement / erreur) -->
+                <p id="message" class="hidden"></p>
+
+
+                <!-- Tableau -->
+                <div class="table-container logs-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Date et heure</th>
+                                <th scope="col">Sensor ID</th>
+                                <th scope="col">Zone</th>
+                                <th scope="col">Température (°C)</th>
+                                <th scope="col">Humidité (%)</th>
+                                <th scope="col">CO₂ (ppm)</th>
+                                <th scope="col">Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="logsTable">
+                            <tr>
+                                <td colspan="7">Chargement...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <!-- Pied de carte : plage + pagination -->
+                <div class="logs-card-footer">
+                    <span id="logsCount">0 log</span>
+
+                    <div class="pagination">
+                        <button type="button" id="prevPage" title="Page précédente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m15 18-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <span class="page-number" id="pageNumber">1</span>
+                        <button type="button" id="nextPage" title="Page suivante">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Pied de page -->
+        <footer class="page-footer">
+            <span>© 2026 SmartBuilding. Tous droits réservés.</span>
+
+            <span class="footer-right">
+                <i></i> Tous les services de démo sont disponibles
+                &nbsp; | &nbsp; v1.0.0
+            </span>
+        </footer>
 
     </main>
+
 </div>
 
-<script src="js/logs.js"></script>
+<script src="js/logs.js?v=5"></script>
 
 </body>
 </html>
-  
