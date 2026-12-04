@@ -144,35 +144,62 @@ paths:
       tags:
         - Logs
       summary: Consulter les logs IoT
-      description: Retourne les logs depuis Elasticsearch, triés du plus récent au plus ancien.
+      description: >
+        Avec q, trie les résultats par pertinence, puis du plus récent au plus ancien.
+        Sans q, trie du plus récent au plus ancien. Les filtres se combinent avec q.
       parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 200
+          example: senser 5
+          description: Recherche dans sensor_id, zone et log_type avec préfixes et tolérance aux fautes.
         - name: sensor_id
           in: query
           required: false
           schema:
             type: string
-          description: Filtrer par identifiant du capteur
+            maxLength: 200
+          example: senser 5
+          description: Filtrer par identifiant du capteur avec préfixes et tolérance aux fautes.
         - name: zone
           in: query
           required: false
           schema:
             type: string
-          description: Filtrer par zone du bâtiment
+            maxLength: 200
+          example: salle 5
+          description: Filtrer par zone du bâtiment avec préfixes et tolérance aux fautes.
         - name: log_type
           in: query
           required: false
           schema:
             type: string
-          description: Filtrer par type de log
-        - name: limit
+            maxLength: 200
+          example: temperatur
+          description: Filtrer par type de log avec préfixes et tolérance aux fautes.
+        - name: status
           in: query
-          required: false
+          schema:
+            type: string
+            enum: [normal, warning]
+          description: Filtre par statut calculé (Normal ou Alerte) avant la pagination.
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Numéro de page, à partir de 1.
+        - name: per_page
+          in: query
           schema:
             type: integer
             minimum: 1
             maximum: 100
-            default: 50
-          description: Nombre maximal de logs retournés
+            default: 10
+          description: Nombre de logs par page.
       responses:
         '200':
           description: Résultat de la recherche
@@ -180,16 +207,26 @@ paths:
             application/json:
               schema:
                 type: object
+                required: [logs, page, per_page, total, total_pages]
                 properties:
+                  page:
+                    type: integer
+                    example: 1
+                  per_page:
+                    type: integer
+                    example: 10
                   total:
                     type: integer
                     example: 150
+                  total_pages:
+                    type: integer
+                    example: 15
                   logs:
                     type: array
                     items:
                       $ref: '#/components/schemas/IoTLog'
         '400':
-          description: Limite invalide
+          description: Paramètre de recherche ou de pagination hors limites
           content:
             application/json:
               schema:
@@ -211,6 +248,14 @@ components:
         - zone
         - log_type
       properties:
+        measurement_status:
+          type: string
+          nullable: true
+          enum: [normal, warning, critical, null]
+          description: Statut le plus sévère parmi les mesures disponibles, ou null sans mesure exploitable.
+        _score:
+          type: number
+          description: Score de pertinence, fourni lorsque q contient une recherche.
         id:
           type: string
           description: Identifiant du document Elasticsearch
