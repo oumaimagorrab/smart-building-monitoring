@@ -68,7 +68,7 @@ svg {
     text-decoration: none;
     padding: 13px 12px;
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 14px;
     transition: 0.2s;
 }
 
@@ -81,7 +81,7 @@ svg {
 .sidebar-footer {
     margin-top: auto;
     color: #b9c9e9;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 
@@ -209,7 +209,7 @@ main th {
     color: white;
     padding: 15px 12px;
     text-align: left;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .table-container td,
@@ -217,7 +217,7 @@ main td {
     padding: 13px 12px;
     border-bottom: 1px solid #e2e8f0;
     color: #334155;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .table-container tbody tr:hover,
@@ -247,7 +247,7 @@ main tbody tr:hover {
     background: #dcfce7;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -256,7 +256,7 @@ main tbody tr:hover {
     background: #fee2e2;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -268,7 +268,7 @@ main tbody tr:hover {
 .import-page {
     background: #f6f8fc;
     color: #172b55;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .import-page .container {
@@ -317,7 +317,7 @@ main tbody tr:hover {
 
 .brand small {
     display: block;
-    font-size: 7px;
+    font-size: 10px;
     letter-spacing: 2px;
     margin-top: 5px;
     color: #aabce9;
@@ -352,13 +352,13 @@ main tbody tr:hover {
 .campus-selector strong,
 .campus-selector small {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .campus-selector small {
     color: #b9c8e8;
     margin-top: 4px;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .campus-arrow {
@@ -369,7 +369,7 @@ main tbody tr:hover {
 
 .sidebar-label {
     color: #aabce9;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1px;
     margin: 0 8px 12px;
 }
@@ -383,7 +383,7 @@ main tbody tr:hover {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .import-page .sidebar nav a .nav-icon {
@@ -397,7 +397,7 @@ main tbody tr:hover {
 .import-page .sidebar nav a.active::after {
     content: "●";
     margin-left: auto;
-    font-size: 8px;
+    font-size: 11px;
     color: #dce6ff;
 }
 
@@ -432,13 +432,13 @@ main tbody tr:hover {
 .system-status strong,
 .system-status small {
     display: block;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .system-status small {
     color: #b7c7e8;
     margin-top: 5px;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 .import-page .sidebar-footer {
@@ -452,7 +452,7 @@ main tbody tr:hover {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 10px;
+    font-size: 12px;
     color: #b9c9e9;
 }
 
@@ -485,7 +485,7 @@ main tbody tr:hover {
     align-items: center;
     gap: 12px;
     color: #8390a8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .breadcrumb-icon {
@@ -509,7 +509,7 @@ main tbody tr:hover {
 }
 
 .demo-status {
-    font-size: 9px;
+    font-size: 12px;
     color: #71809a;
     display: flex;
     align-items: center;
@@ -534,13 +534,13 @@ main tbody tr:hover {
     justify-content: center;
     align-items: center;
     font-weight: 700;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .user-details strong,
 .user-details small {
     display: block;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .user-details small {
@@ -569,7 +569,7 @@ main tbody tr:hover {
 
 .eyebrow {
     color: #2854cb;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.4px;
 }
@@ -582,7 +582,7 @@ main tbody tr:hover {
 
 .page-heading p {
     color: #77859e;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .platform-badge {
@@ -590,7 +590,7 @@ main tbody tr:hover {
     border-radius: 5px;
     background: white;
     padding: 9px 12px;
-    font-size: 9px;
+    font-size: 12px;
     color: #66758e;
     display: flex;
     align-items: center;
@@ -642,21 +642,21 @@ main tbody tr:hover {
 }
 
 .import-page .card-header h3 {
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 6px;
     color: #172d59;
 }
 
 .import-page .card-header p {
     color: #8491a7;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .format-badge {
     border: 1px solid #e2e8f0;
     border-radius: 4px;
     padding: 6px 9px;
-    font-size: 9px;
+    font-size: 12px;
     color: #66758d;
     white-space: nowrap;
 }
@@ -710,7 +710,7 @@ main tbody tr:hover {
 }
 
 .import-page .drop-zone p {
-    font-size: 10px;
+    font-size: 12px;
     color: #8491a7;
     margin-bottom: 17px;
 }
@@ -720,7 +720,7 @@ main tbody tr:hover {
     background: white;
     border-radius: 6px;
     padding: 9px 15px;
-    font-size: 10px;
+    font-size: 12px;
     color: #1c3260;
     cursor: pointer;
     box-shadow: 0 2px 4px rgba(20, 40, 80, 0.07);
@@ -741,7 +741,7 @@ main tbody tr:hover {
 
 .accepted-formats {
     color: #8995a9;
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 14px;
 }
 
@@ -788,14 +788,14 @@ main tbody tr:hover {
 }
 
 .import-page .file-info strong {
-    font-size: 11px;
+    font-size: 13px;
     color: #1b3265;
 }
 
 .import-page .file-info small {
     margin-top: 4px;
     color: #8793a7;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .import-page .file-info button {
@@ -825,7 +825,7 @@ main tbody tr:hover {
 }
 
 .import-page .upload-actions p {
-    font-size: 9px;
+    font-size: 12px;
     color: #8290a5;
     display: flex;
     align-items: center;
@@ -844,7 +844,7 @@ main tbody tr:hover {
     background: #2853c7;
     color: white;
     padding: 10px 15px;
-    font-size: 10px;
+    font-size: 12px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -853,7 +853,7 @@ main tbody tr:hover {
 
 .import-page .upload-actions button span {
     margin-right: 7px;
-    font-size: 13px;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
 }
@@ -871,7 +871,7 @@ main tbody tr:hover {
     margin-top: 12px;
     padding: 11px;
     border-radius: 5px;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .import-page .result-message.success {
@@ -935,13 +935,13 @@ main tbody tr:hover {
 }
 
 .import-page .info-card h4 {
-    font-size: 10px;
+    font-size: 12px;
     margin: 3px 0 8px;
     color: #193263;
 }
 
 .import-page .info-card p {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.6;
     color: #8290a5;
     margin-bottom: 8px;
@@ -949,7 +949,7 @@ main tbody tr:hover {
 
 .import-page .info-card small {
     color: #3565ce;
-    font-size: 8px;
+    font-size: 11px;
 }
 
 
@@ -984,17 +984,17 @@ main tbody tr:hover {
 }
 
 .building-content .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
 }
 
 .building-content h3 {
-    font-size: 13px;
+    font-size: 14px;
     margin: 8px 0;
     color: #172d59;
 }
 
 .building-content p {
-    font-size: 9px;
+    font-size: 12px;
     color: #8793a7;
     margin-bottom: 13px;
 }
@@ -1007,7 +1007,7 @@ main tbody tr:hover {
     border-radius: 4px;
     background: #e6f8ef;
     color: #15935d;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .building-stats {
@@ -1038,7 +1038,7 @@ main tbody tr:hover {
 }
 
 .building-stats small {
-    font-size: 8px;
+    font-size: 11px;
     color: #8793a7;
     margin-top: 5px;
 }
@@ -1053,7 +1053,7 @@ main tbody tr:hover {
 }
 
 .tips-card h3 {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
@@ -1075,7 +1075,7 @@ main tbody tr:hover {
     display: flex;
     gap: 8px;
     color: #7b899f;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.6;
     margin-bottom: 11px;
 }
@@ -1086,7 +1086,7 @@ main tbody tr:hover {
 
 .check-icon {
     color: #16b978;
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 1px;
     display: inline-flex;
     align-items: flex-start;
@@ -1116,12 +1116,12 @@ main tbody tr:hover {
 }
 
 .help-banner strong {
-    font-size: 10px;
+    font-size: 12px;
     color: #23458e;
 }
 
 .help-banner p {
-    font-size: 9px;
+    font-size: 12px;
     color: #7182a5;
     margin-top: 5px;
 }
@@ -1130,7 +1130,7 @@ main tbody tr:hover {
     margin-left: auto;
     color: #2853c7;
     text-decoration: none;
-    font-size: 9px;
+    font-size: 12px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -1142,7 +1142,7 @@ main tbody tr:hover {
 }
 
 .help-banner a span {
-    font-size: 12px;
+    font-size: 14px;
     display: inline-flex;
 }
 
@@ -1161,7 +1161,7 @@ main tbody tr:hover {
     justify-content: space-between;
     gap: 10px;
     color: #8591a5;
-    font-size: 9px;
+    font-size: 12px;
     flex-shrink: 0;
 }
 
@@ -1178,6 +1178,110 @@ main tbody tr:hover {
 /* =========================================
    21. RESPONSIVE - TABLETTE
 ========================================= */
+
+@media (min-width: 1200px) {
+    .import-page .sidebar {
+        width: 248px;
+        min-width: 248px;
+        padding: 32px 18px 24px;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        align-self: flex-start;
+        overflow-y: auto;
+    }
+
+    .brand {
+        margin: 0 10px 39px;
+        gap: 13px;
+    }
+
+    .brand h2 {
+        font-size: 22px;
+    }
+
+    .import-page .sidebar nav a {
+        min-height: 47px;
+        padding-inline: 14px;
+        font-size: 13px;
+    }
+
+    .import-page .sidebar nav a .nav-icon {
+        font-size: 17px;
+        width: 20px;
+    }
+
+    .import-page .topbar {
+        height: 79px;
+        min-height: 79px;
+        padding-inline: 36px;
+    }
+
+    .user-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .page-content {
+        width: min(1200px, calc(100% - 72px));
+        margin-top: 40px;
+    }
+
+    .page-heading {
+        margin-bottom: 24px;
+    }
+
+    .page-heading h1 {
+        font-size: 29px;
+        margin: 12px 0 9px;
+    }
+
+    .import-layout {
+        grid-template-columns: minmax(0, 1fr) 308px;
+        gap: 24px;
+    }
+
+    .import-right {
+        gap: 18px;
+    }
+
+    .import-layout .upload-card {
+        padding: 25px;
+    }
+
+    .import-layout .card-header {
+        margin-bottom: 23px;
+    }
+
+    .import-layout .card-header h3,
+    .building-content h3 {
+        font-size: 16px;
+    }
+
+    .import-page .drop-zone {
+        min-height: 300px;
+    }
+
+    .import-page .drop-zone h3 {
+        font-size: 16px;
+    }
+
+    .upload-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .building-photo,
+    .building-photo img {
+        height: 155px;
+    }
+
+    .building-content {
+        padding: 18px;
+    }
+}
 
 @media (max-width: 1050px) {
     .import-layout {
@@ -1335,10 +1439,885 @@ main tbody tr:hover {
 
     .breadcrumb {
         gap: 6px;
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .import-page .topbar {
         gap: 8px;
+    }
+}
+
+
+/* =========================================
+   24. HISTORIQUE - BADGE TOTAL
+========================================= */
+
+.total-badge .badge-icon {
+    font-size: 14px;
+    color: #344b78;
+    display: inline-flex;
+}
+
+
+/* =========================================
+   25. HISTORIQUE - FILTRES
+========================================= */
+
+.history-card .card-header {
+    margin-bottom: 0;
+}
+
+.history-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 8px;
+}
+
+/* Champ de recherche avec icône loupe */
+.history-search {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.history-search .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #8a97ad;
+    pointer-events: none;
+    display: inline-flex;
+}
+
+.history-search input {
+    width: 100%;
+    padding: 11px 12px 11px 36px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+    color: #1c3260;
+    outline: none;
+}
+
+.history-search input::placeholder {
+    color: #9aa6ba;
+}
+
+.history-search input:focus {
+    border-color: #3569e9;
+}
+
+/* Sélecteur de statut */
+.history-filters select {
+    width: 170px;
+    padding: 11px 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    background: white;
+    font-size: 12px;
+    color: #1c3260;
+    outline: none;
+    cursor: pointer;
+}
+
+.history-filters select:focus {
+    border-color: #3569e9;
+}
+
+/* Bouton Actualiser */
+#refreshBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border: 1px solid #dce3ed;
+    background: white;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #1c3260;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(20, 40, 80, 0.07);
+    white-space: nowrap;
+}
+
+#refreshBtn span {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+}
+
+#refreshBtn:hover {
+    background: #edf3ff;
+}
+
+/* Animation de l'icône pendant le rafraîchissement */
+#refreshBtn.spinning svg {
+    animation: rotation 0.8s linear infinite;
+}
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* =========================================
+   26. HISTORIQUE - TABLEAU
+========================================= */
+
+/* Surcharge des styles de tableau génériques :
+   en-tête clair, pas de fond sombre ni d'ombre */
+.history-page .history-table-container {
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.history-page .history-table-container table {
+    min-width: 700px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.history-page .history-table-container th {
+    background: transparent;
+    color: #8491a7;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 8px;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.history-page .history-table-container td {
+    padding: 17px 8px;
+    border-bottom: 1px solid #eef1f6;
+    font-size: 13px;
+    color: #33415e;
+    vertical-align: middle;
+}
+
+.history-page .history-table-container tbody tr:hover {
+    background: #f8faff;
+}
+
+.history-page .history-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Nom de fichier avec icône */
+.history-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #1b3265;
+}
+
+.history-file-icon {
+    font-size: 17px;
+    color: #2864e9;
+    display: inline-flex;
+    align-items: center;
+}
+
+.history-file-icon.json {
+    color: #7a5af8;
+}
+
+/* Pastille de statut avec point coloré */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-badge.success {
+    background: #e6f8ef;
+    color: #15935d;
+}
+
+.status-badge.success i {
+    background: #16b978;
+}
+
+.status-badge.error {
+    background: #fdeaea;
+    color: #c04545;
+}
+
+.status-badge.error i {
+    background: #e05252;
+}
+
+
+/* =========================================
+   27. HISTORIQUE - PIED DE CARTE
+========================================= */
+
+.history-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #eef1f6;
+    font-size: 12px;
+    color: #8290a5;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 5px;
+    color: #53627b;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #edf3ff;
+    border-color: #cbd9ff;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination .page-number {
+    background: #f5f8ff;
+    border: 1px solid #cbd9ff;
+    color: #2853c7;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   28. HISTORIQUE - RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+    .history-filters {
+        flex-wrap: wrap;
+    }
+
+    .history-search {
+        flex-basis: 100%;
+    }
+
+    .history-filters select {
+        flex: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 550px) {
+    .history-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .history-filters select,
+    #refreshBtn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .history-card-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   29. LOGS - CARTE DES FILTRES
+========================================= */
+
+.logs-filter-card .card-header,
+.logs-results-card .card-header {
+    margin-bottom: 0;
+}
+
+/* Icône en haut à droite de la carte filtres */
+.card-header-icon {
+    font-size: 17px;
+    color: #344b78;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Grille : 3 champs + boutons alignés en bas */
+.logs-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-top: 18px;
+}
+
+.filter-field {
+    min-width: 0;
+}
+
+.logs-filters > .logs-search-field {
+    grid-column: 1 / -1;
+}
+
+.filter-field label {
+    display: block;
+    font-size: 12px;
+    color: #55637c;
+    margin-bottom: 6px;
+}
+
+.logs-page .logs-filters input,
+.logs-page .logs-filters select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    background: white;
+    font-size: 12px;
+    color: #1c3260;
+    outline: none;
+}
+
+.logs-page .logs-filters input::placeholder {
+    color: #9aa6ba;
+}
+
+.logs-page .logs-filters input:focus,
+.logs-page .logs-filters select:focus {
+    border-color: #3569e9;
+}
+
+/* Boutons Rechercher / Réinitialiser */
+.filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.logs-page #searchBtn,
+.logs-page #resetBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.logs-page #searchBtn {
+    background: #2853c7;
+    color: white;
+    border-color: #2853c7;
+}
+
+.logs-page #searchBtn span,
+.logs-page #resetBtn span {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logs-page #searchBtn:hover {
+    background: #193f9e;
+}
+
+.logs-page #resetBtn {
+    background: white;
+    color: #1c3260;
+    border-color: #dce3ed;
+    box-shadow: 0 2px 4px rgba(20, 40, 80, 0.07);
+}
+
+.logs-page #resetBtn:hover {
+    background: #edf3ff;
+}
+
+
+/* =========================================
+   30. LOGS - TABLEAU
+========================================= */
+
+.logs-results-card {
+    margin-top: 18px;
+}
+
+/* Surcharge des styles de tableau génériques :
+   en-tête clair, pas de fond sombre ni d'ombre */
+.logs-page .logs-table-container {
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.logs-page .logs-table-container table {
+    min-width: 850px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.logs-page .logs-table-container th {
+    background: transparent;
+    color: #8491a7;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 8px;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.logs-page .logs-table-container td {
+    padding: 15px 8px;
+    border-bottom: 1px solid #eef1f6;
+    font-size: 13px;
+    color: #33415e;
+    vertical-align: middle;
+}
+
+.logs-page .logs-table-container tbody tr:hover {
+    background: #f8faff;
+}
+
+.logs-page .logs-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Pastille du type de log */
+.log-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.log-type.temperature {
+    background: #fdf3e7;
+    color: #c47a1e;
+    border-color: #f5e0c8;
+}
+
+.log-type.humidity {
+    background: #eaf0ff;
+    color: #3265e8;
+    border-color: #d3dffb;
+}
+
+.log-type.co2 {
+    background: #f9edf5;
+    color: #a34bd5;
+    border-color: #eed7f5;
+}
+
+
+/* =========================================
+   31. LOGS - PIED DE CARTE ET RESPONSIVE
+========================================= */
+
+.logs-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #eef1f6;
+    font-size: 12px;
+    color: #8290a5;
+}
+
+@media (max-width: 900px) {
+    .logs-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .logs-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        flex-direction: column;
+    }
+
+    .logs-page #searchBtn,
+    .logs-page #resetBtn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logs-card-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   32. PARAMETRES - DISPOSITION
+========================================= */
+
+/* Bouton Enregistrer en haut à droite */
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2853c7;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.save-btn span {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.save-btn:hover {
+    background: #193f9e;
+}
+
+/* Message de confirmation */
+.settings-message {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    padding: 11px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+}
+
+/* Grille deux colonnes */
+.settings-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+    align-items: start;
+}
+
+.settings-left {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 0;
+}
+
+.settings-right {
+    min-width: 0;
+}
+
+.settings-card .card-header {
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   33. PARAMETRES - INFOS ET CONFIGURATION
+========================================= */
+
+/* Identité de l'application */
+.app-identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.app-icon {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    border-radius: 7px;
+    background: #eaf0ff;
+    color: #3265e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.app-identity strong,
+.app-identity small {
+    display: block;
+}
+
+.app-identity strong {
+    font-size: 13px;
+    color: #172d59;
+}
+
+.app-identity small {
+    font-size: 12px;
+    color: #8793a7;
+    margin-top: 4px;
+}
+
+/* Lignes d'information (label à gauche, valeur à droite) */
+.info-rows {
+    border-top: 1px solid #eef1f6;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eef1f6;
+    font-size: 12px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span {
+    color: #55637c;
+}
+
+.info-row strong {
+    color: #172d59;
+    font-weight: 600;
+}
+
+/* Ligne d'option avec interrupteur */
+.setting-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.setting-toggle strong,
+.setting-toggle small {
+    display: block;
+}
+
+.setting-toggle strong {
+    font-size: 12px;
+    color: #172d59;
+}
+
+.setting-toggle small {
+    font-size: 12px;
+    color: #8793a7;
+    margin-top: 4px;
+}
+
+/* Interrupteur (switch) */
+.switch {
+    position: relative;
+    width: 34px;
+    height: 19px;
+    min-width: 34px;
+    display: inline-block;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch .slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.switch .slider::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 2px;
+    top: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+    background: #2853c7;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(15px);
+}
+
+/* Ligne intervalle de collecte */
+.setting-interval {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 13px;
+    font-size: 12px;
+    color: #55637c;
+}
+
+.setting-interval select {
+    padding: 9px 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    background: white;
+    font-size: 12px;
+    color: #1c3260;
+    outline: none;
+    cursor: pointer;
+}
+
+.setting-interval select:focus {
+    border-color: #3569e9;
+}
+
+
+/* =========================================
+   34. PARAMETRES - CONNEXIONS AUX SERVICES
+========================================= */
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.service-icon {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    border-radius: 7px;
+    background: #eaf0ff;
+    color: #3265e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.service-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-info strong,
+.service-info small {
+    display: block;
+}
+
+.service-info strong {
+    font-size: 12px;
+    color: #172d59;
+}
+
+.service-info small {
+    font-size: 12px;
+    color: #8793a7;
+    margin-top: 4px;
+}
+
+/* Note en bas de la carte */
+.services-note {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #8793a7;
+}
+
+
+/* =========================================
+   35. PARAMETRES - RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .page-heading {
+        flex-wrap: wrap;
+    }
+
+    .save-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .setting-interval {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .service-row {
+        flex-wrap: wrap;
     }
 }
