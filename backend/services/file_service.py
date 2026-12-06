@@ -8,13 +8,22 @@ def read_csv(file_path):
     """Lire un fichier CSV et retourner ses lignes."""
     with open(file_path, "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
-        return list(reader)
+        rows = list(reader)
+        for row in rows:
+            if isinstance(row.get("co2"), str) and not row["co2"].strip():
+                del row["co2"]
+        return rows
 
 
 def read_json(file_path):
     """Lire un fichier JSON et retourner ses données."""
     with open(file_path, "r", encoding="utf-8") as file:
-        data = json.load(file)
+        try:
+            data = json.load(file)
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                f"JSON invalide (ligne {error.lineno}, colonne {error.colno})."
+            ) from error
 
     # Accepter un objet JSON ou une liste d'objets
     if isinstance(data, dict):
@@ -24,6 +33,29 @@ def read_json(file_path):
         return data
 
     raise ValueError("Le fichier JSON doit contenir un objet ou une liste d'objets.")
+
+
+def read_txt(file_path):
+    """Read one pipe-separated log per line, after a header."""
+    fields = None
+    logs = []
+    with open(file_path, "r", encoding="utf-8-sig") as file:
+        for line_number, line in enumerate(file, 1):
+            if not line.strip():
+                continue
+            values = [value.strip() for value in line.split("|")]
+            if fields is None:
+                if len(values) < 2 or "" in values or len(set(values)) != len(values):
+                    raise ValueError(f"TXT, ligne {line_number} : en-tête invalide. Utilisez le séparateur |.")
+                fields = values
+                continue
+            if len(values) != len(fields):
+                raise ValueError(
+                    f"TXT, ligne {line_number} : {len(fields)} champs attendus, "
+                    f"{len(values)} trouvés."
+                )
+            logs.append({field: value for field, value in zip(fields, values) if value})
+    return logs
 
 
 def read_file(file_path):
@@ -36,4 +68,7 @@ def read_file(file_path):
     if extension == ".json":
         return read_json(file_path)
 
-    raise ValueError("Format non accepté. Utilisez CSV ou JSON.")
+    if extension == ".txt":
+        return read_txt(file_path)
+
+    raise ValueError("Format non accepté. Utilisez CSV, JSON ou TXT.")

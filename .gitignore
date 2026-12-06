@@ -31,5 +31,9 @@ Thumbs.db
 
 # Backend Python - données locales
 backend/uploads/
-backend/test_files/
+backend/test_files/*
+!backend/test_files/logs.csv
+!backend/test_files/logs.json
+!backend/test_files/logs.txt
+!backend/test_files/invalid.txt
 backend/__pycache__/

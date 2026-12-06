@@ -1,0 +1,18 @@
+[
+    {
+        "sensor_id": "sensor-04",
+        "zone": "salle-4",
+        "temperature": 26.2,
+        "humidity": 50,
+        "log_type": "environment",
+        "co2": 950
+    },
+    {
+        "sensor_id": "sensor-05",
+        "zone": "salle-5",
+        "temperature": 28.3,
+        "humidity": 58,
+        "log_type": "environment",
+        "co2": 2050.5
+    }
+]
