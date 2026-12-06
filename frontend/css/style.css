@@ -1655,6 +1655,15 @@ main tbody tr:hover {
     background: #16b978;
 }
 
+.logs-page .status-badge.warning {
+    background: #fff3db;
+    color: #854500;
+}
+
+.logs-page .status-badge.warning i {
+    background: #c46b12;
+}
+
 .status-badge.error {
     background: #fdeaea;
     color: #c04545;

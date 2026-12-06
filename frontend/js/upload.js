@@ -29,8 +29,8 @@ fileInput.addEventListener("change", (event) => {
 function selectFile(file) {
     const extension = file.name.split(".").pop().toLowerCase();
 
-    if (!["csv", "json"].includes(extension)) {
-        showMessage("Format non accepté. Utilisez CSV ou JSON.", "error");
+    if (!file.name.includes(".") || !["csv", "json", "txt"].includes(extension)) {
+        showMessage("Format non accepté. Utilisez CSV, JSON ou TXT.", "error");
         return;
     }
 
@@ -100,7 +100,7 @@ uploadBtn.addEventListener("click", async () => {
     uploadBtn.textContent = "Importation en cours...";
 
     try {
-        const response = await fetch("http://localhost:5000/api/upload", {
+        const response = await fetch(`http://${window.location.hostname || "localhost"}:5000/api/upload`, {
             method: "POST",
             body: formData
         });
