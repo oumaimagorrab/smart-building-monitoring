@@ -100,7 +100,10 @@ uploadBtn.addEventListener("click", async () => {
     uploadBtn.textContent = "Importation en cours...";
 
     try {
-        const response = await fetch(`http://${window.location.hostname || "localhost"}:5000/api/upload`, {
+        const apiUrl = window.location.pathname.startsWith("/frontend/")
+            ? "/api/upload"
+            : `http://${window.location.hostname || "localhost"}:5000/api/upload`;
+        const response = await fetch(apiUrl, {
             method: "POST",
             body: formData
         });
