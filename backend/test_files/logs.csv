@@ -1,0 +1,4 @@
+sensor_id,zone,temperature,humidity,log_type,co2
+sensor-01,salle-1,25.4,48,environment,850
+sensor-02,salle-2,27.5,55,environment,1150
+sensor-03,salle-3,29.1,60,environment,2100

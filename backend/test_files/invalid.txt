@@ -1,0 +1,5 @@
+sensor_id|zone|log_type|co2
+sensor-txt-01|salle-1|co2|900
+sensor-txt-02|salle-2|co2
+sensor-txt-03||co2|950
+sensor-txt-04|salle-4|co2|invalide
