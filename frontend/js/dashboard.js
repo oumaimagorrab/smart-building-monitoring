@@ -46,6 +46,14 @@ function renderLogs(logs) {
 function renderChart(timeline) {
     const plot = element("dashboardPlot");
     const notice = element("dashboardChartMessage");
+    const details = element("dashboardChartDetails");
+    const values = element("dashboardChartValues");
+    details.hidden = timeline.length === 0;
+    values.replaceChildren(...timeline.map(({ timestamp, count }) => {
+        const item = document.createElement("li");
+        item.textContent = formatDate(timestamp) + " : " + count;
+        return item;
+    }));
     const ready = timeline.length > 0 && typeof Chart !== "undefined";
     plot.hidden = !ready;
     notice.hidden = ready;
@@ -123,13 +131,13 @@ async function refreshDashboard() {
     } finally {
         refreshing = false;
         refreshButton.disabled = false;
-        if (!document.hidden) timer = setTimeout(refreshDashboard, refreshPeriod);
+        if (!document.hidden) timer = setTimeout(() => { void refreshDashboard(); }, refreshPeriod);
     }
 }
 
-refreshButton.addEventListener("click", refreshDashboard);
+refreshButton.addEventListener("click", () => { void refreshDashboard(); });
 document.addEventListener("visibilitychange", () => {
     clearTimeout(timer);
-    if (!document.hidden) refreshDashboard();
+    if (!document.hidden) void refreshDashboard();
 });
-refreshDashboard();
+await refreshDashboard();

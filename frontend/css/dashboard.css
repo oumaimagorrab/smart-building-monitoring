@@ -19,6 +19,7 @@
 }
 
 #dashboardMessage {
+    display: block;
     margin-bottom: 14px;
 }
 

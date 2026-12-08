@@ -3,6 +3,7 @@ import requests
 from config import Config
 
 
+TIMESTAMP_FIELD = "@timestamp"
 MEASURES = ("temperature", "humidity", "co2")
 GROUP_FIELDS = {
     "sensors": "sensor_id.keyword",
@@ -68,7 +69,7 @@ def group_buckets(session, groups):
 def get_statistics():
     aggregations = {
         "timeline": {
-            "auto_date_histogram": {"field": "@timestamp", "buckets": 24},
+            "auto_date_histogram": {"field": TIMESTAMP_FIELD, "buckets": 24},
             "aggs": {field: {"avg": {"field": field}} for field in MEASURES},
         },
         **{name: composite_group(field) for name, field in GROUP_FIELDS.items()},
@@ -110,7 +111,7 @@ def get_dashboard():
     groups = {name: composite_group(GROUP_FIELDS[name]) for name in ("sensors", "zones")}
     aggregations = {
         **groups,
-        "timeline": {"auto_date_histogram": {"field": "@timestamp", "buckets": 24}},
+        "timeline": {"auto_date_histogram": {"field": TIMESTAMP_FIELD, "buckets": 24}},
         "abnormal_logs": {"filter": {"bool": {
             "should": [abnormal_filter(field)["filter"] for field in MEASURES],
             "minimum_should_match": 1,
@@ -119,8 +120,8 @@ def get_dashboard():
     with requests.Session() as session:
         result = search_aggregations(
             session, aggregations, count=True, size=10,
-            sort=[{"@timestamp": {"order": "desc", "unmapped_type": "date"}}],
-            _source=["@timestamp", "sensor_id", "zone", "log_type", *MEASURES],
+            sort=[{TIMESTAMP_FIELD: {"order": "desc", "unmapped_type": "date"}}],
+            _source=[TIMESTAMP_FIELD, "sensor_id", "zone", "log_type", *MEASURES],
         )
         data = result.get("aggregations", {})
         counts = group_buckets(session, {name: data[name] for name in groups if name in data})

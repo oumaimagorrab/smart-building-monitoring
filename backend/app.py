@@ -1,7 +1,11 @@
 
-from flask import Flask, jsonify, redirect, send_from_directory, url_for
-from flask_cors import CORS
 import os
+from secrets import token_hex
+from urllib.parse import urlsplit
+
+from flask import Flask, jsonify, redirect, request, send_from_directory, url_for
+from flask_cors import CORS
+from flask_wtf.csrf import CSRFError, CSRFProtect, generate_csrf
 
 from routes.upload_routes import upload_bp
 from routes.log_routes import log_bp
@@ -10,7 +14,46 @@ from routes.statistics_routes import statistics_bp
 
 app = Flask(__name__, static_folder="../frontend", static_url_path="/frontend")
 
-CORS(app)
+app.config.update(SECRET_KEY=os.getenv("SECRET_KEY") or token_hex(32), SESSION_COOKIE_SAMESITE="Lax")
+CORS(app, resources={
+    r"/api/(?:upload|csrf-token)$": {"supports_credentials": True},
+    r"/*": {},
+})
+
+
+@app.before_request
+def restrict_import_origins():
+    if request.endpoint not in {"csrf_token", "upload.upload_file"}:
+        return None
+    origin = request.headers.get("Origin")
+    if not origin or origin == request.host_url.rstrip("/"):
+        return None
+    try:
+        source = urlsplit(origin)
+        target = urlsplit(request.host_url)
+        if (
+            source.scheme == target.scheme
+            and source.hostname == target.hostname
+            and source.port in {5500, 5502}
+            and not (source.username or source.password or source.path or source.query or source.fragment)
+        ):
+            return None
+    except ValueError:
+        pass
+    return jsonify({"error": "Origine non autorisée pour l'importation."}), 403
+
+
+CSRFProtect(app)
+
+
+@app.get("/api/csrf-token")
+def csrf_token():
+    return jsonify({"csrf_token": generate_csrf()}), 200, {"Cache-Control": "no-store"}
+
+
+@app.errorhandler(CSRFError)
+def handle_csrf_error(error):
+    return jsonify({"error": "Jeton de sécurité absent ou invalide. Relancez l'importation."}), 400
 
 app.register_blueprint(upload_bp)
 app.register_blueprint(log_bp)

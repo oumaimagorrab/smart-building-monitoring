@@ -14,6 +14,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "test_files"
 class ImportTests(TestCase):
     def setUp(self):
         self.client = app.test_client()
+        self.token = self.client.get("/api/csrf-token").json["csrf_token"]
         directory = self.enterContext(TemporaryDirectory())
         self.enterContext(patch("routes.upload_routes.UPLOAD_FOLDER", directory))
         self.send_log = self.enterContext(patch("routes.upload_routes.send_log", return_value=True))
@@ -22,7 +23,37 @@ class ImportTests(TestCase):
         ))
 
     def upload(self, filename, content):
-        return self.client.post("/api/upload", data={"file": (BytesIO(content), filename)})
+        return self.client.post(
+            "/api/upload", headers={"X-CSRFToken": self.token},
+            data={"file": (BytesIO(content), filename)},
+        )
+
+    def test_upload_requires_a_token(self):
+        for headers in ({}, {"X-CSRFToken": "invalid"}):
+            response = self.client.post("/api/upload", headers=headers)
+            self.assertEqual(response.status_code, 400)
+        self.send_log.assert_not_called()
+        self.save_history.assert_not_called()
+
+    def test_external_origin_cannot_read_token_or_submit_upload(self):
+        external = {"Origin": "https://untrusted.example"}
+        self.assertEqual(self.client.get("/api/csrf-token", headers=external).status_code, 403)
+        external["X-CSRFToken"] = self.token
+        self.assertEqual(self.client.post("/api/upload", headers=external).status_code, 403)
+        self.send_log.assert_not_called()
+
+    def test_local_frontend_can_receive_token_and_submit(self):
+        origin = "http://localhost:5500"
+        response = self.client.get("/api/csrf-token", headers={"Origin": origin})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers.get("Access-Control-Allow-Origin"), origin)
+        self.assertEqual(response.headers.get("Access-Control-Allow-Credentials"), "true")
+        response = self.client.post(
+            "/api/upload",
+            headers={"Origin": origin, "X-CSRFToken": response.json["csrf_token"]},
+        )
+        self.assertEqual(response.json["error"], "Aucun fichier envoyé")
+
 
     def test_imports_with_numeric_co2(self):
         expectations = {

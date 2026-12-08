@@ -7,7 +7,7 @@ info:
   version: 1.0.0
 
 servers:
-  - url: http://localhost:5000
+  - url: /
     description: Serveur local Flask
 
 tags:
@@ -78,8 +78,28 @@ paths:
                     type: string
                     example: backend
 
+  /api/csrf-token:
+    get:
+      tags: [Uploads]
+      summary: Obtenir un jeton de protection pour la session d'importation
+      responses:
+        '200':
+          description: Jeton à transmettre dans X-CSRFToken avec le cookie de session
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  csrf_token: {type: string}
+
   /api/upload:
     post:
+      parameters:
+        - name: X-CSRFToken
+          in: header
+          required: true
+          schema: {type: string}
+          description: Jeton obtenu via GET /api/csrf-token avec le même cookie de session.
       tags:
         - Uploads
       summary: Importer un fichier de logs IoT
