@@ -22,23 +22,41 @@ paths:
 
   /:
     get:
-      tags:
-        - General
-      summary: Vérifier le fonctionnement de l'API
+      tags: [General]
+      summary: Ouvrir le Dashboard
+      responses:
+        '302':
+          description: Redirection vers /frontend/
+
+  /api/dashboard:
+    get:
+      tags: [Statistiques]
+      summary: Charger les indicateurs, la série temporelle et les dix derniers logs
       responses:
         '200':
-          description: API opérationnelle
+          description: Données du Dashboard
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  message:
-                    type: string
-                    example: Smart Building Monitoring API
-                  status:
-                    type: string
-                    example: running
+                  total_logs: {type: integer}
+                  sensor_count: {type: integer}
+                  zone_count: {type: integer}
+                  abnormal_log_count: {type: integer}
+                  timeline:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        timestamp: {type: integer, format: int64}
+                        count: {type: integer}
+                  recent_logs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IoTLog'
+        '503':
+          description: Elasticsearch indisponible
 
   /health:
     get:
@@ -237,6 +255,61 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
+  /api/statistics:
+    get:
+      tags:
+        - Statistiques
+      summary: Consulter les statistiques des logs Elasticsearch
+      description: Les moyennes ignorent les mesures absentes. Chaque mesure anormale est comptée une seule fois.
+      responses:
+        '200':
+          description: Indicateurs et séries agrégées
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total_logs, sensor_count, zone_count, abnormal_measure_count, measures, timeline, by_zone, by_type]
+                properties:
+                  total_logs: {type: integer, minimum: 0}
+                  sensor_count: {type: integer, minimum: 0}
+                  zone_count: {type: integer, minimum: 0}
+                  abnormal_measure_count: {type: integer, minimum: 0}
+                  measures:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        count: {type: integer}
+                        average: {type: number, nullable: true}
+                        min: {type: number, nullable: true}
+                        max: {type: number, nullable: true}
+                        abnormal: {type: integer}
+                  timeline:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        timestamp: {type: integer, format: int64, description: Début de période en millisecondes Unix}
+                        temperature: {type: number, nullable: true}
+                        humidity: {type: number, nullable: true}
+                        co2: {type: number, nullable: true}
+                  by_zone:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: {type: string}
+                        count: {type: integer}
+                  by_type:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: {type: string}
+                        count: {type: integer}
+        '503':
+          description: Elasticsearch indisponible
 
 components:
   schemas:

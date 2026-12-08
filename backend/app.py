@@ -1,25 +1,31 @@
 
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, redirect, send_from_directory, url_for
 from flask_cors import CORS
 import os
 
 from routes.upload_routes import upload_bp
 from routes.log_routes import log_bp
+from routes.dashboard_routes import dashboard_bp
+from routes.statistics_routes import statistics_bp
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="../frontend", static_url_path="/frontend")
 
 CORS(app)
 
 app.register_blueprint(upload_bp)
 app.register_blueprint(log_bp)
+app.register_blueprint(dashboard_bp)
+app.register_blueprint(statistics_bp)
 
 
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({
-        "message": "Smart Building Monitoring API",
-        "status": "running"
-    })
+    return redirect(url_for("frontend_home"))
+
+
+@app.get("/frontend/")
+def frontend_home():
+    return app.send_static_file("index.html")
 
 
 @app.route("/health", methods=["GET"])
