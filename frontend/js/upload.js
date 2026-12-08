@@ -103,7 +103,14 @@ uploadBtn.addEventListener("click", async () => {
         const apiUrl = window.location.pathname.startsWith("/frontend/")
             ? "/api/upload"
             : `http://${window.location.hostname || "localhost"}:5000/api/upload`;
+        const tokenResponse = await fetch(new URL("/api/csrf-token", new URL(apiUrl, location.href)), {
+            credentials: "include", cache: "no-store"
+        });
+        const token = await tokenResponse.json();
+        if (!tokenResponse.ok) throw new Error(token.error || "Impossible de préparer l'importation.");
         const response = await fetch(apiUrl, {
+            credentials: "include",
+            headers: { "X-CSRFToken": token.csrf_token },
             method: "POST",
             body: formData
         });

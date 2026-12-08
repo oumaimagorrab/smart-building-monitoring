@@ -18,7 +18,18 @@
             SwaggerUIBundle({
                 url: "/openapi.yaml",
                 dom_id: "#swagger-ui",
-                deepLinking: true
+                deepLinking: true,
+                requestInterceptor: async (request) => {
+                    const target = new URL(request.url, window.location.href);
+                    if (request.method === "POST" && target.pathname === "/api/upload"
+                        && target.origin === window.location.origin) {
+                        const response = await fetch("/api/csrf-token", { cache: "no-store" });
+                        if (!response.ok) throw new Error("Impossible de préparer l'importation.");
+                        const token = await response.json();
+                        request.headers["X-CSRFToken"] = token.csrf_token;
+                    }
+                    return request;
+                }
             });
         };
     </script>
