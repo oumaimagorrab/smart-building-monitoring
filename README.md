@@ -53,9 +53,14 @@ sensor-txt-02|salle-2|environment|25.5|52|1250.5
 Depuis la racine du projet, avec Flask et les services Docker démarrés :
 
 ```bash
-curl -fsS -F 'file=@backend/test_files/logs.csv' http://localhost:5000/api/upload
-curl -fsS -F 'file=@backend/test_files/logs.json' http://localhost:5000/api/upload
-curl -fsS -F 'file=@backend/test_files/logs.txt' http://localhost:5000/api/upload
+cookies=$(mktemp)
+token=$(curl -fsS -c "$cookies" http://localhost:5000/api/csrf-token |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["csrf_token"])')
+for format in csv json txt; do
+  curl -fsS -b "$cookies" -H "X-CSRFToken: $token" \
+    -F "file=@backend/test_files/logs.$format" http://localhost:5000/api/upload
+done
+rm -f "$cookies"
 ```
 
 Le fichier `backend/test_files/invalid.txt` contient des cas à rejeter.
