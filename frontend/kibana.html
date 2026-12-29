@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBuilding | Dashboard Kibana</title>
+    <link rel="stylesheet" href="css/style.css?v=11">
+    <link rel="stylesheet" href="css/kibana.css">
+    <script src="js/layout.js?v=2" defer></script>
+    <script src="js/kibana.js?v=2" defer></script>
+</head>
+<body class="import-page" data-page-title="Dashboard Kibana">
+<div class="container">
+    <div data-layout="sidebar"></div>
+    <main class="main-content">
+        <div data-layout="topbar"></div>
+        <div class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h1>Dashboard Kibana</h1>
+                    <p>Température horaire, alertes par zone et puissance électrique.</p>
+                </div>
+                <div class="logs-result-actions">
+                    <a id="kibanaOpen" class="browse-btn" hidden>Ouvrir dans Kibana</a>
+                    <a id="kibanaExport" class="browse-btn" hidden>Exporter en JSON</a>
+                </div>
+            </div>
+            <section class="upload-card kibana-card" aria-label="Visualisations Kibana">
+                <output id="kibanaStatus" aria-live="polite">Vérification de Kibana…</output>
+                <button id="kibanaRetry" class="browse-btn" type="button" hidden>Réessayer</button>
+                <iframe id="kibanaFrame" title="Smart Building Monitoring dans Kibana" hidden></iframe>
+            </section>
+        </div>
+        <div data-layout="footer"></div>
+    </main>
+</div>
+</body>
+</html>

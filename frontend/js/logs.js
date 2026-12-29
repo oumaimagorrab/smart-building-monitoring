@@ -22,13 +22,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const logSearch    = document.getElementById("logSearch");
     const sensorFilter = document.getElementById("sensorFilter");
     const zoneFilter   = document.getElementById("zoneFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
     const statusFilter = document.getElementById("statusFilter");
 
     const searchBtn = document.getElementById("searchBtn");
     const resetBtn  = document.getElementById("resetBtn");
 
     // Nombre de lignes par page
-    const LIGNES_PAR_PAGE = 10;
+    const LIGNES_PAR_PAGE = 50;
+    const exportBtn = document.getElementById("exportLogs");
+    const exportMessage = document.getElementById("exportLogMessage");
+    const logDetails = document.getElementById("logDetails");
+    const logDetailsContent = document.getElementById("logDetailsContent");
+    const sortButtons = document.querySelectorAll(".logs-sort");
+    const latestImported = document.getElementById("latestImported");
+    let sortColumn = "ingest";
+    let searchTimer;
+    let sortOrder = "desc";
+    let exporting = false;
 
     // Logs reçus de l'API
     let logs = [];
@@ -44,15 +55,24 @@ document.addEventListener("DOMContentLoaded", function () {
         critical: { libelle: "Critique", classe: "error" }
     };
 
+    function queryParams() {
+        const params = new URLSearchParams(criteresAppliques);
+        params.set("sort", sortColumn);
+        params.set("order", sortOrder);
+        params.set("time_zone", Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
+        return params;
+    }
+
     /* Chargement depuis l'API avec les filtres actifs */
-    async function loadLogs(page = 1) {
+    async function loadLogs(page = 1, recordHistory = false) {
         requeteEnCours?.abort();
         const requete = new AbortController();
         requeteEnCours = requete;
         afficherChargement();
 
-        const params = new URLSearchParams(criteresAppliques);
+        const params = queryParams();
         params.set("page", page);
+        if (!recordHistory) params.set("record_history", "0");
         params.set("per_page", LIGNES_PAR_PAGE);
 
         try {
@@ -70,11 +90,14 @@ document.addEventListener("DOMContentLoaded", function () {
             pageCourante = data.page;
             total = data.total;
             totalPages = data.total_pages;
+            requeteEnCours = null;
             afficher();
 
         } catch (error) {
             if (requete.signal.aborted) return;
             logs = [];
+            total = 0;
+            requeteEnCours = null;
             afficherErreur(error.message);
         }
     }
@@ -94,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         pageNumber.textContent = pageCourante;
+        exportBtn.disabled = exporting || total === 0;
         prevBtn.disabled = pageCourante <= 1;
         nextBtn.disabled = pageCourante >= totalPages;
 
@@ -124,55 +148,97 @@ document.addEventListener("DOMContentLoaded", function () {
             hour: "2-digit",
             minute: "2-digit"
         });
-        const valeurs = [
-            dateAffichee,
-            log.sensor_id || "—",
-            log.zone || "—",
-            formaterNombre(log.temperature, " °C"),
-            formaterNombre(log.humidity, " %"),
-            formaterNombre(log.co2, " ppm")
-        ];
-        for (const valeur of valeurs) {
-            tr.insertCell().textContent = valeur;
-        }
+        tr.insertCell().textContent = dateAffichee;
 
-        const celluleStatut = tr.insertCell();
-        const statut = STATUTS[log.measurement_status];
-        if (statut) {
+        const levelCell = tr.insertCell();
+        const level = log.display_level;
+        const status = Object.hasOwn(STATUTS, level) ? STATUTS[level] : null;
+        if (status) {
             const badge = document.createElement("span");
-            badge.classList.add("status-badge", statut.classe);
-            badge.title = "Statut calculé sur les mesures disponibles";
-            const point = document.createElement("i");
-            point.setAttribute("aria-hidden", "true");
-            badge.append(point, statut.libelle);
-            celluleStatut.appendChild(badge);
+            badge.classList.add("status-badge", status.classe);
+            badge.textContent = status.libelle;
+            levelCell.appendChild(badge);
         } else {
-            celluleStatut.textContent = "—";
+            levelCell.textContent = level || "—";
         }
+        tr.insertCell().textContent = log.display_service || "—";
+        const summary = document.createElement("span");
+        summary.className = "logs-message-preview";
+        summary.textContent = log.display_message || "—";
+        tr.insertCell().appendChild(summary);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "logs-table-button";
+        button.textContent = "Détails";
+        button.addEventListener("click", () => {
+            logDetailsContent.textContent = JSON.stringify(log, null, 2);
+            logDetails.showModal();
+        });
+        tr.insertCell().appendChild(button);
         return tr;
     }
 
-    function formaterNombre(valeur, unite) {
-        const valide = typeof valeur === "number" || (typeof valeur === "string" && valeur.trim());
-        const nombre = valide ? Number(valeur) : NaN;
-        return Number.isFinite(nombre)
-            ? nombre.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + unite
-            : "—";
-    }
+    sortButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const next = button.dataset.sort;
+            sortOrder = next === sortColumn && sortOrder === "asc" ? "desc" : "asc";
+            sortColumn = next;
+            latestImported.setAttribute("aria-pressed", "false");
+            sortButtons.forEach((item) => item.closest("th").setAttribute("aria-sort",
+                item === button ? (sortOrder === "asc" ? "ascending" : "descending") : "none"));
+            loadLogs();
+        });
+    });
+
+    latestImported.addEventListener("click", () => {
+        sortColumn = "ingest";
+        sortOrder = "desc";
+        latestImported.setAttribute("aria-pressed", "true");
+        sortButtons.forEach((button) => button.closest("th").setAttribute("aria-sort", "none"));
+        loadLogs();
+    });
+
+    exportBtn.addEventListener("click", async () => {
+        exporting = true;
+        exportBtn.disabled = true;
+        exportMessage.classList.remove("hidden");
+        exportMessage.textContent = "Préparation de l’export CSV…";
+        try {
+            const response = await fetch(API_URL + "/export?" + queryParams());
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+                throw new Error(data.error || "Impossible d’exporter les logs.");
+            }
+            const url = URL.createObjectURL(await response.blob());
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "logs.csv";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            exportMessage.textContent = "Export CSV téléchargé.";
+        } catch (error) {
+            exportMessage.textContent = error.message;
+        } finally {
+            exporting = false;
+            exportBtn.disabled = Boolean(requeteEnCours) || total === 0;
+        }
+    });
 
     /* Ligne de chargement */
     function afficherChargement() {
+        exportBtn.disabled = true;
         prevBtn.disabled = true;
         nextBtn.disabled = true;
         message.classList.add("hidden");
         tbody.innerHTML =
-            '<tr><td colspan="7">Chargement...</td></tr>';
+            '<tr><td colspan="5">Chargement...</td></tr>';
     }
 
     /* Affichage d'une erreur API */
     function afficherErreur(texte) {
         tbody.innerHTML =
-            '<tr><td colspan="7">Impossible de charger les logs.</td></tr>';
+            '<tr><td colspan="5">Impossible de charger les logs.</td></tr>';
         message.textContent = texte;
         message.classList.remove("hidden");
 
@@ -182,22 +248,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* Événements */
-    function rechercher() {
+    function rechercher(recordHistory = true) {
+        clearTimeout(searchTimer);
         criteresAppliques = new URLSearchParams();
         for (const [name, field] of Object.entries({
-            q: logSearch, sensor_id: sensorFilter, zone: zoneFilter, status: statusFilter
+            q: logSearch, sensor_id: sensorFilter, zone: zoneFilter, status: statusFilter, log_type: categoryFilter
         })) {
             const value = field.value.trim();
             if (value) criteresAppliques.set(name, value);
         }
-        loadLogs();
+        loadLogs(1, recordHistory);
     }
 
-    searchBtn.addEventListener("click", rechercher);
+    searchBtn.addEventListener("click", () => rechercher());
 
-    statusFilter.addEventListener("change", rechercher);
+    statusFilter.addEventListener("change", () => rechercher());
+    categoryFilter.addEventListener("change", () => rechercher());
 
     for (const field of [logSearch, sensorFilter, zoneFilter]) {
+        field.addEventListener("input", (event) => {
+            if (event.isComposing) return;
+            clearTimeout(searchTimer);
+            requeteEnCours?.abort();
+            searchTimer = setTimeout(() => rechercher(false), 250);
+        });
         field.addEventListener("keydown", function (event) {
             if (event.key === "Enter") rechercher();
         });
@@ -208,6 +282,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sensorFilter.value = "";
         zoneFilter.value = "";
         statusFilter.value = "";
+        categoryFilter.value = "";
         rechercher();
     });
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartBuilding | Historique des recherches</title>
+    <link rel="stylesheet" href="css/style.css?v=9">
+    <script src="js/layout.js?v=2" defer></script>
+    <script src="js/search-history.js" defer></script>
+</head>
+<body class="import-page history-page" data-page-title="Historique des recherches">
+<div class="container">
+    <div data-layout="sidebar"></div>
+    <main class="main-content">
+        <div data-layout="topbar"></div>
+        <div class="page-content">
+            <header class="page-heading">
+                <div>
+                    <h1>Historique des recherches</h1>
+                    <p>Les 25 dernières recherches enregistrées.</p>
+                </div>
+            </header>
+            <section class="upload-card history-card" aria-label="Recherches enregistrées">
+                <div class="history-filters">
+                    <button type="button" id="refreshBtn">Actualiser</button>
+                </div>
+                <p id="historyMessage" role="status">Chargement des recherches…</p>
+                <div id="searchHistoryResults" class="table-container history-table-container hidden" role="region" aria-label="Résultats de l’historique" tabindex="0">
+                    <table>
+                        <thead><tr>
+                            <th scope="col">Recherche</th><th scope="col">Filtres</th>
+                            <th scope="col">Date</th><th scope="col">Résultats</th>
+                        </tr></thead>
+                        <tbody id="searchHistoryRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div data-layout="footer"></div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+[
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": -1,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": 0,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": null,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": true,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": "NaN",
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": "infinity",
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": "abc",
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": " ",
+    "zone": "Zone A",
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": 45,
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": 850,
+    "@timestamp": "2026-02-30T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00+50:00"
+  },
+  {
+    "zone": "Zone A",
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "power_w": 850,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "@timestamp": "2026-12-08T10:00:00Z"
+  },
+  {
+    "meter_id": "meter-01",
+    "zone": "Zone A",
+    "power_w": 850
+  }
+]

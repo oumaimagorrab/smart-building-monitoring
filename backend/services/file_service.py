@@ -7,12 +7,15 @@ import os
 def read_csv(file_path):
     """Lire un fichier CSV et retourner ses lignes."""
     with open(file_path, "r", encoding="utf-8-sig", newline="") as file:
-        reader = csv.DictReader(file)
-        rows = list(reader)
-        for row in rows:
-            if isinstance(row.get("co2"), str) and not row["co2"].strip():
-                del row["co2"]
-        return rows
+        reader = csv.DictReader(file, strict=True)
+        try:
+            rows = list(reader)
+        except csv.Error as error:
+            raise ValueError(f"CSV invalide à la ligne {reader.line_num or 1}.") from error
+        if any(None in row for row in rows):
+            raise ValueError("CSV invalide : une ligne contient plus de colonnes que l’en-tête.")
+        return [{key: value for key, value in row.items()
+                 if value is not None and value.strip()} for row in rows]
 
 
 def read_json(file_path):

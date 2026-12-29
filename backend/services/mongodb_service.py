@@ -1,30 +1,40 @@
+import logging
 from datetime import datetime, timezone
 
 from pymongo import MongoClient
+from pymongo.errors import PyMongoError
+
 from config import Config
 
-client = MongoClient(Config.MONGO_URI)
-
+logger = logging.getLogger(__name__)
+client = MongoClient(Config.MONGO_URI, serverSelectionTimeoutMS=Config.MONGO_TIMEOUT_MS,
+                     timeoutMS=Config.MONGO_TIMEOUT_MS, tz_aware=True, connect=False)
 db = client[Config.MONGO_DATABASE]
-
-# Collection qui stocke l'historique des imports
 uploads_collection = db["uploads"]
+searches_collection = db["search_history"]
+RECENT_FIRST = [("date", -1), ("_id", -1)]
 
 
-def test_connection():
+def check_connection(log):
     try:
         client.admin.command("ping")
-        print("Connexion MongoDB réussie !")
-        return True
-    except Exception as e:
-        print(f"Erreur de connexion MongoDB : {e}")
+    except PyMongoError as error:
+        log.warning("Connexion MongoDB indisponible (%s).", type(error).__name__)
         return False
+    log.info("Connexion MongoDB réussie.")
+    try:
+        for collection in (uploads_collection, searches_collection):
+            collection.create_index(RECENT_FIRST)
+    except PyMongoError as error:
+        log.warning("Impossible de préparer les index MongoDB (%s).", type(error).__name__)
+    return True
 
 
-def save_upload_history(filename, logs_count, status="success", error=None):
+def save_upload_history(filename, logs_count, status="success", error=None, *, size_bytes=None):
     try:
         upload = {
             "filename": filename,
+            "size_bytes": size_bytes,
             "date": datetime.now(timezone.utc),
             "logs_count": logs_count,
             "status": status,
@@ -36,24 +46,35 @@ def save_upload_history(filename, logs_count, status="success", error=None):
         print("Historique de l'import enregistré !")
         return str(result.inserted_id)
 
-    except Exception as e:
-        print(f"Erreur lors de l'enregistrement de l'historique : {e}")
+    except PyMongoError as error:
+        logger.warning("Écriture de l’historique des imports impossible (%s).", type(error).__name__)
         return None
 
 
 def get_upload_history(limit=50):
-    try:
-        uploads = uploads_collection.find().sort("date", -1).limit(limit)
+    return _recent_documents(uploads_collection, limit)
 
-        history = []
 
-        for upload in uploads:
-            upload["_id"] = str(upload["_id"])
-            upload["date"] = upload["date"].isoformat()
-            history.append(upload)
+def save_search_history(query, filters, total):
+    searches_collection.insert_one({
+        "q": query,
+        "filters": filters,
+        "date": datetime.now(timezone.utc),
+        "total": total,
+    })
 
-        return history
 
-    except Exception as e:
-        print(f"Erreur lors de la récupération de l'historique : {e}")
-        return []
+def get_search_history(limit):
+    return _recent_documents(searches_collection, limit)
+
+
+def _recent_documents(collection, limit):
+    history = []
+    for document in collection.find().sort(RECENT_FIRST).limit(limit):
+        document["_id"] = str(document["_id"])
+        date = document["date"]
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        document["date"] = date.isoformat()
+        history.append(document)
+    return history

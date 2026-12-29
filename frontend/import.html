@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartBuilding | Importation</title>
-    <link rel="stylesheet" href="css/style.css?v=7">
-    <script src="js/layout.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+    <script src="js/layout.js?v=2" defer></script>
 </head>
 
 <body class="import-page" data-page-title="Importation">
@@ -93,7 +93,7 @@
                             </button>
 
                             <div class="accepted-formats">
-                                Formats acceptés
+                                Formats acceptés · 10 Mio maximum
                                 <span>CSV</span>
                                 <span>JSON</span>
                                 <span>TXT</span>
@@ -146,10 +146,74 @@
                             </button>
                         </div>
 
-                        <div id="resultMessage" class="result-message hidden"></div>
+                        <div id="uploadProgressBlock" class="upload-progress hidden">
+                            <label id="uploadProgressText" for="uploadProgress" role="status"></label>
+                            <progress id="uploadProgress" max="100"></progress>
+                        </div>
+                        <div id="resultMessage" class="result-message hidden" role="status"></div>
 
                     </section>
 
+
+                    <section class="upload-card upload-recent" aria-labelledby="recentUploadsTitle">
+                        <div class="recent-header">
+                            <span class="recent-heading-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.4-2.6M3 4v8h8m1-5v5l3 2"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 id="recentUploadsTitle">Historique des imports récents</h2>
+                                <p>Les derniers fichiers importés dans votre espace.</p>
+                            </div>
+                            <button type="button" id="recentUploadsRefresh" class="recent-refresh" aria-label="Actualiser les imports récents" title="Actualiser">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 7v5h-5M4 17v-5h5m-4.4-3a8 8 0 0 1 14-3L20 8M4 16l1.4 2a8 8 0 0 0 14-3"/>
+                                </svg>
+                                <span>Actualiser</span>
+                            </button>
+                        </div>
+
+                        <div id="recentUploadsColumns" class="recent-columns recent-grid hidden" aria-hidden="true">
+                            <span>Fichier</span><span>Date</span><span>Taille</span><span>Statut</span>
+                        </div>
+                        <ul id="recentUploads" class="recent-list" role="list"></ul>
+
+                        <div id="recentUploadsState" class="recent-state" data-state="loading" role="status">
+                            <span class="recent-state-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+                                    <path d="M9 13h6m-6 3h4"/>
+                                </svg>
+                            </span>
+                            <p id="recentUploadsMessage">Chargement des imports récents…</p>
+                            <div class="recent-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+                        </div>
+
+                        <div class="recent-footer">
+                            <a href="history.html">Voir tout l’historique <span aria-hidden="true">→</span></a>
+                        </div>
+                    </section>
+
+                    <template id="recentUploadRow">
+                        <li class="recent-item recent-grid">
+                            <div class="recent-file">
+                                <span class="recent-file-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 3h8l4 4v14H6zM14 3v5h4"/>
+                                        <path class="recent-format-mark"/>
+                                    </svg>
+                                </span>
+                                <div class="recent-file-details">
+                                    <strong class="recent-filename"></strong>
+                                    <span class="recent-type"></span>
+                                </div>
+                            </div>
+                            <div class="recent-meta"><span class="recent-label">Date</span><time class="recent-date"></time></div>
+                            <div class="recent-meta"><span class="recent-label">Taille</span><span class="recent-size"></span></div>
+                            <div class="recent-meta"><span class="recent-label">Statut</span><span class="status-badge"><i aria-hidden="true"></i><span class="recent-status"></span></span></div>
+                        </li>
+                    </template>
 
                     <!-- Cartes d'information -->
                     <section class="info-cards">
@@ -329,7 +393,7 @@
 
 </div>
 
-<script src="js/upload.js?v=3"></script>
+<script src="js/upload.js?v=6"></script>
 
 </body>
 </html>

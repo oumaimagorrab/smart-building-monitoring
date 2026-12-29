@@ -1,0 +1,18 @@
+#kibanaStatus {
+    display: block;
+    padding: 10px 0;
+    color: #435575;
+}
+
+.kibana-card iframe {
+    display: block;
+    width: 100%;
+    min-height: 670px;
+    height: 74vh;
+    border: 1px solid #e0e6ef;
+    border-radius: 6px;
+}
+
+.kibana-card iframe[hidden], #kibanaOpen[hidden], #kibanaRetry[hidden] {
+    display: none;
+}
