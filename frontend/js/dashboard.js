@@ -1,3 +1,5 @@
+import { createLogRow } from "./log-table.js";
+
 const dashboardUrl = location.pathname.startsWith("/frontend/")
     ? "/api/dashboard"
     : `http://${location.hostname || "localhost"}:5000/api/dashboard`;
@@ -18,28 +20,16 @@ function formatDate(value) {
     return Number.isNaN(date.getTime()) ? "—" : timeFormat.format(date);
 }
 
-function formatMeasure(value) {
-    return value == null || value === "" || !Number.isFinite(Number(value))
-        ? "—" : numberFormat.format(Number(value));
-}
-
 function renderLogs(logs) {
     const body = element("dashboardLogs");
-    body.replaceChildren();
+    body.replaceChildren(...logs.map(log => createLogRow(log, entry => {
+        element("logDetailsContent").textContent = JSON.stringify(entry, null, 2);
+        element("logDetails").showModal();
+    })));
     if (!logs.length) {
         const cell = body.insertRow().insertCell();
-        cell.colSpan = 7;
+        cell.colSpan = 5;
         cell.textContent = "Aucun log récent.";
-        return;
-    }
-    for (const log of logs) {
-        const row = body.insertRow();
-        const values = [
-            formatDate(log["@timestamp"]), log.sensor_id, log.zone,
-            formatMeasure(log.temperature), formatMeasure(log.humidity), formatMeasure(log.co2),
-            log.log_type
-        ];
-        for (const value of values) row.insertCell().textContent = value ?? "—";
     }
 }
 

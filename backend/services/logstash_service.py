@@ -26,7 +26,8 @@ def send_log(log_data, *, source_format="json"):
             response = requests.post(Config.LOGSTASH_CSV_URL, data=line.getvalue().encode("utf-8"),
                                      headers={"Content-Type": "text/csv; charset=utf-8"}, timeout=5)
         else:
-            response = requests.post(Config.LOGSTASH_URL, json=log_data,
+            url = Config.LOGSTASH_TXT_URL if source_format == "txt" else Config.LOGSTASH_URL
+            response = requests.post(url, json=log_data,
                                      headers={"X-SBM-Format": source_format}, timeout=5)
         response.raise_for_status()
         return True

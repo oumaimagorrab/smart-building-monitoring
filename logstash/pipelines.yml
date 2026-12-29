@@ -10,3 +10,8 @@
   queue.type: persisted
   queue.max_bytes: 128mb
   dead_letter_queue.enable: true
+- pipeline.id: txt
+  path.config: /usr/share/logstash/pipeline/txt-pipeline.conf
+  pipeline.workers: 1
+  queue.type: persisted
+  queue.max_bytes: 128mb
