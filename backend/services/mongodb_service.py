@@ -11,6 +11,7 @@ client = MongoClient(Config.MONGO_URI, serverSelectionTimeoutMS=Config.MONGO_TIM
                      timeoutMS=Config.MONGO_TIMEOUT_MS, tz_aware=True, connect=False)
 db = client[Config.MONGO_DATABASE]
 uploads_collection = db["uploads"]
+searches_collection = db["search_history"]
 RECENT_FIRST = [("date", -1), ("_id", -1)]
 
 
@@ -22,7 +23,8 @@ def check_connection(log):
         return False
     log.info("Connexion MongoDB réussie.")
     try:
-        uploads_collection.create_index(RECENT_FIRST)
+        for collection in (uploads_collection, searches_collection):
+            collection.create_index(RECENT_FIRST)
     except PyMongoError as error:
         log.warning("Impossible de préparer les index MongoDB (%s).", type(error).__name__)
     return True
@@ -51,6 +53,19 @@ def save_upload_history(filename, logs_count, status="success", error=None, *, s
 
 def get_upload_history(limit=50):
     return _recent_documents(uploads_collection, limit)
+
+
+def save_search_history(query, filters, total):
+    searches_collection.insert_one({
+        "q": query,
+        "filters": filters,
+        "date": datetime.now(timezone.utc),
+        "total": total,
+    })
+
+
+def get_search_history(limit):
+    return _recent_documents(searches_collection, limit)
 
 
 def _recent_documents(collection, limit):

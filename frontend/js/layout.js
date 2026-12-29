@@ -82,6 +82,16 @@ const layout = {
                 Recherche des logs
             </a>
 
+            <a href="search-history.html">
+                <span class="nav-icon">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="M11 7v4l2 1m3 4 4 4"/>
+                    </svg>
+                </span>
+                Historique des recherches
+            </a>
+
             <a role="link" aria-disabled="true">
                 <span class="nav-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

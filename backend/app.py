@@ -27,8 +27,8 @@ CORS(app, resources={
 
 
 @app.before_request
-def restrict_import_origins():
-    if request.endpoint not in {"csrf_token", "upload.upload_file"}:
+def restrict_history_and_import_origins():
+    if request.endpoint not in {"csrf_token", "upload.upload_file", "logs.search_history"}:
         return None
     if request.endpoint == "upload.upload_file":
         request.max_content_length = MAX_UPLOAD_BYTES + 64 * 1024
@@ -47,6 +47,8 @@ def restrict_import_origins():
             return None
     except ValueError:
         pass
+    if request.endpoint == "logs.search_history":
+        return jsonify({"error": "Origine non autorisée pour cet historique."}), 403
     return jsonify({"error": "Origine non autorisée pour l'importation."}), 403
 
 

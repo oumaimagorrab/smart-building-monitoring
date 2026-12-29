@@ -2330,3 +2330,90 @@ main tbody tr:hover {
         flex-wrap: wrap;
     }
 }
+/* Consultation des logs */
+.logs-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.logs-table-button {
+    padding: 6px 10px;
+    color: #2853a5;
+    background: #fff;
+    border: 1px solid #dbe4ef;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logs-table-button:hover:not(:disabled) {
+    background: #edf4ff;
+}
+
+.logs-table-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.logs-sort {
+    color: inherit;
+    font: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logs-sort::after { content: " ↕"; }
+th[aria-sort="ascending"] .logs-sort::after { content: " ↑"; }
+th[aria-sort="descending"] .logs-sort::after { content: " ↓"; }
+
+.logs-message-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+#exportLogMessage {
+    color: #526580;
+    font-size: .875rem;
+    margin-bottom: 10px;
+}
+
+#logDetails {
+    box-sizing: border-box;
+    margin: auto;
+    width: min(720px, calc(100% - 32px));
+    max-height: 85vh;
+    padding: 18px;
+    color: #172d59;
+    border: 1px solid #dbe4ef;
+    border-radius: 10px;
+    box-shadow: 0 12px 45px #152c5733;
+}
+
+#logDetails::backdrop { background: #172b6077; }
+
+.log-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+#logDetailsContent {
+    padding: 12px;
+    color: #1e293b;
+    background: #f6f8fc;
+    font-family: monospace;
+    font-size: .875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

@@ -112,3 +112,7 @@ GET http://localhost:9600/_node/stats/pipelines.
 ## Configuration Elasticsearch
 
 Voir [l’installation du template, le mapping et la rétention](elasticsearch/README.md).
+
+## Module MongoDB
+
+Voir [le schéma des collections et la configuration](backend/docs/mongodb.md).

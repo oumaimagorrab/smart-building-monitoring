@@ -1,3 +1,4 @@
+
 openapi: 3.0.3
 
 info:
@@ -197,6 +198,46 @@ paths:
         '503':
           description: Historique temporairement indisponible
 
+  /api/search-history:
+    get:
+      tags: [Logs]
+      summary: Consulter les recherches enregistrées
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 25}
+      responses:
+        '200':
+          description: Recherches triées de la plus récente à la plus ancienne
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, searches]
+                properties:
+                  count: {type: integer}
+                  searches:
+                    type: array
+                    items:
+                      type: object
+                      required: [_id, q, filters, date, total]
+                      properties:
+                        _id: {type: string}
+                        q: {type: string}
+                        filters:
+                          type: object
+                          properties:
+                            sensor_id: {type: string}
+                            zone: {type: string}
+                            log_type: {type: string}
+                            status: {type: string}
+                        date: {type: string, format: date-time}
+                        total: {type: integer, nullable: true}
+        '400':
+          description: Limite invalide
+        '503':
+          description: MongoDB indisponible
+
   /api/logs:
     get:
       tags:
@@ -206,13 +247,29 @@ paths:
         Avec q, trie les résultats par pertinence, puis du plus récent au plus ancien.
         Sans q, trie du plus récent au plus ancien. Les filtres se combinent avec q.
       parameters:
+        - name: time_zone
+          in: query
+          description: Fuseau IANA utilisé pour les dates saisies dans q.
+          schema: {type: string, default: UTC}
+        - name: sort
+          in: query
+          description: Colonne de tri. Ingest suit l’ordre d’indexation de l’index applicatif à un shard. Sans valeur, la recherche textuelle conserve son tri par pertinence.
+          schema: {type: string, enum: [date, level, service, ingest]}
+        - name: order
+          in: query
+          description: Sens du tri de la colonne.
+          schema: {type: string, enum: [asc, desc], default: desc}
+        - name: record_history
+          in: query
+          description: Utiliser 0 pour exclure un chargement technique de l’historique.
+          schema: {type: integer, enum: [0, 1], default: 1}
         - name: q
           in: query
           schema:
             type: string
             maxLength: 200
           example: senser 5
-          description: Recherche dans sensor_id, zone et log_type avec préfixes et tolérance aux fautes.
+          description: Recherche dans les champs du tableau et les identifiants IoT. Accepte une date JJ/MM/AAAA avec heure HH:mm facultative.
         - name: sensor_id
           in: query
           required: false
@@ -241,7 +298,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [normal, warning]
+            enum: [normal, warning, critical]
           description: Filtre par statut calculé (Normal ou Alerte) avant la pagination.
         - name: page
           in: query
@@ -295,6 +352,40 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
+  /api/logs/export:
+    get:
+      tags: [Logs]
+      summary: Exporter tous les résultats filtrés en CSV
+      description: Utilise les mêmes filtres et le même tri que GET /api/logs. Ignore la pagination.
+      parameters:
+        - name: time_zone
+          in: query
+          description: Fuseau IANA utilisé pour les dates saisies dans q.
+          schema: {type: string, default: UTC}
+        - {name: q, in: query, schema: {type: string}}
+        - {name: sensor_id, in: query, schema: {type: string}}
+        - {name: zone, in: query, schema: {type: string}}
+        - {name: log_type, in: query, schema: {type: string}}
+        - {name: status, in: query, schema: {type: string, enum: [normal, warning, critical]}}
+        - name: sort
+          in: query
+          description: Colonne de tri. Ingest suit l’ordre d’indexation de l’index applicatif à un shard. Sans valeur, la recherche textuelle conserve son tri par pertinence.
+          schema: {type: string, enum: [date, level, service, ingest]}
+        - name: order
+          in: query
+          description: Sens du tri de la colonne.
+          schema: {type: string, enum: [asc, desc], default: desc}
+      responses:
+        '200':
+          description: Fichier CSV UTF-8 séparé par des points-virgules
+          content:
+            text/csv:
+              schema: {type: string, format: binary}
+        '400':
+          description: Filtres ou tri invalides
+        '502':
+          description: Export indisponible
 
   /api/statistics:
     get:
