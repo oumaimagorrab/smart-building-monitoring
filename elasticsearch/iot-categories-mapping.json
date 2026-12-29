@@ -1,0 +1,58 @@
+{
+  "properties": {
+    "sensor_type": {
+      "type": "keyword"
+    },
+    "severity": {
+      "type": "keyword"
+    },
+    "alert_type": {
+      "type": "keyword"
+    },
+    "source_sensor_id": {
+      "type": "keyword"
+    },
+    "equipment_id": {
+      "type": "keyword"
+    },
+    "equipment_type": {
+      "type": "keyword"
+    },
+    "energy_type": {
+      "type": "keyword"
+    },
+    "room_id": {
+      "type": "keyword"
+    },
+    "light_lux": {
+      "type": "float"
+    },
+    "co2_ppm": {
+      "type": "float"
+    },
+    "wear_percentage": {
+      "type": "float"
+    },
+    "occupancy_rate": {
+      "type": "float"
+    },
+    "water_consumption_l": {
+      "type": "double"
+    },
+    "heating_kwh": {
+      "type": "double"
+    },
+    "occupancy_count": {
+      "type": "integer"
+    },
+    "capacity": {
+      "type": "integer"
+    },
+    "predicted_failure": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": "text"
+    }
+  }
+}

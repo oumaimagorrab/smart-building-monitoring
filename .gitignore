@@ -6,6 +6,7 @@ data/
 # Variables d'environnement et secrets
 .env
 .env.*
+!.env.example
 
 # Données Elasticsearch
 elasticsearch-data/
@@ -36,4 +37,7 @@ backend/test_files/*
 !backend/test_files/logs.json
 !backend/test_files/logs.txt
 !backend/test_files/invalid.txt
+!backend/test_files/power-example.json
+!backend/test_files/power-multiple.json
+!backend/test_files/power-invalid.json
 backend/__pycache__/

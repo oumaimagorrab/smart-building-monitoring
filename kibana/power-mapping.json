@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "meter_id": {
+      "type": "keyword"
+    },
+    "power_w": {
+      "type": "double"
+    }
+  }
+}

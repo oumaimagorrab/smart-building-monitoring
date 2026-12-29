@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartBuilding | Recherche des logs</title>
-    <link rel="stylesheet" href="css/style.css?v=8">
-    <script src="js/layout.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=10">
+    <script src="js/layout.js?v=2" defer></script>
 </head>
 
 <!-- Les deux classes permettent de réutiliser la sidebar/topbar de la page importation -->
@@ -62,7 +62,7 @@
                     <div class="filter-field logs-search-field">
                         <label for="logSearch">Recherche générale</label>
                         <input type="search" id="logSearch" maxlength="200"
-                               placeholder="Ex. : senser 5, salle 5">
+                               placeholder="Ex. : inoccupée, critique, 28/12/2026 00:58">
                     </div>
 
                     <div class="filter-field">
@@ -81,11 +81,24 @@
                     </div>
 
                     <div class="filter-field">
-                        <label for="statusFilter">Statut</label>
+                        <label for="statusFilter">Niveau</label>
                         <select id="statusFilter">
-                            <option value="">Tous les statuts</option>
+                            <option value="">Tous les niveaux</option>
                             <option value="normal">Normal</option>
                             <option value="warning">Alerte</option>
+                            <option value="critical">Critique</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="categoryFilter">Catégorie</label>
+                        <select id="categoryFilter">
+                            <option value="">Toutes les catégories</option>
+                            <option value="sensor">Capteurs</option>
+                            <option value="alert">Alertes</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="energy">Énergie</option>
+                            <option value="occupancy">Occupation</option>
                         </select>
                     </div>
 
@@ -127,7 +140,11 @@
                         <p>Mesures collectées par les capteurs du bâtiment.</p>
                     </div>
 
-                    <span class="format-badge" id="totalBadge">0 résultats</span>
+                    <div class="logs-result-actions">
+                        <span class="format-badge" id="totalBadge" role="status">0 résultats</span>
+                        <button type="button" id="latestImported" class="logs-table-button" aria-pressed="true">Derniers importés</button>
+                        <button type="button" id="exportLogs" class="logs-table-button" disabled>Exporter en CSV</button>
+                    </div>
                 </div>
 
 
@@ -135,24 +152,24 @@
                 <p id="message" class="hidden"></p>
 
 
+                <p id="exportLogMessage" role="status" class="hidden"></p>
+
                 <!-- Tableau -->
                 <div class="table-container logs-table-container">
                     <table>
                         <thead>
                             <tr>
-                                <th scope="col">Date et heure</th>
-                                <th scope="col">Sensor ID</th>
-                                <th scope="col">Zone</th>
-                                <th scope="col">Température (°C)</th>
-                                <th scope="col">Humidité (%)</th>
-                                <th scope="col">CO₂ (ppm)</th>
-                                <th scope="col">Statut</th>
+                                <th scope="col" aria-sort="none"><button type="button" class="logs-sort" data-sort="date">Date/Heure</button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="logs-sort" data-sort="level">Niveau</button></th>
+                                <th scope="col" aria-sort="none"><button type="button" class="logs-sort" data-sort="service">Service</button></th>
+                                <th scope="col">Message</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody id="logsTable">
                             <tr>
-                                <td colspan="7">Chargement...</td>
+                                <td colspan="5">Chargement...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -190,7 +207,14 @@
 
 </div>
 
-<script src="js/logs.js?v=restored-1"></script>
+<dialog id="logDetails" aria-labelledby="logDetailsTitle">
+    <div class="log-details-header">
+        <h2 id="logDetailsTitle">Détails du log</h2>
+        <form method="dialog"><button class="logs-table-button">Fermer</button></form>
+    </div>
+    <pre id="logDetailsContent"></pre>
+</dialog>
+<script src="js/logs.js?v=24"></script>
 
 </body>
 </html>
