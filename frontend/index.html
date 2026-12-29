@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartBuilding | Accueil</title>
     <link rel="stylesheet" href="vendor/bootstrap-grid-5.3.3.min.css">
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=11">
     <link rel="stylesheet" href="css/dashboard.css">
     <script src="js/layout.js?v=2" defer></script>
 </head>
@@ -68,9 +68,9 @@
                     <div class="dashboard-table">
                         <table>
                             <thead><tr>
-                                <th scope="col">Date</th><th scope="col">Capteur</th><th scope="col">Zone</th>
-                                <th scope="col">Température (°C)</th><th scope="col">Humidité (%)</th>
-                                <th scope="col">CO₂ (ppm)</th><th scope="col">Type</th>
+                                <th scope="col">Date/Heure</th><th scope="col">Niveau</th>
+                                <th scope="col">Service</th><th scope="col">Message</th>
+                                <th scope="col">Actions</th>
                             </tr></thead>
                             <tbody id="dashboardLogs"></tbody>
                         </table>
@@ -88,6 +88,13 @@
 
 
 <script src="vendor/chart-4.4.9.umd.js" defer></script>
-<script src="js/dashboard.js" type="module"></script>
+<dialog id="logDetails" aria-labelledby="dashboardLogDetailsTitle">
+    <div class="log-details-header">
+        <h2 id="dashboardLogDetailsTitle">Détails du log</h2>
+        <form method="dialog"><button class="logs-table-button">Fermer</button></form>
+    </div>
+    <pre id="logDetailsContent"></pre>
+</dialog>
+<script src="js/dashboard.js?v=2" type="module"></script>
 </body>
 </html>

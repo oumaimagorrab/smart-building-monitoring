@@ -1,6 +1,7 @@
 import requests
 
 from config import Config
+from services.elasticsearch_service import LOG_MEASURES, table_log
 
 
 TIMESTAMP_FIELD = "@timestamp"
@@ -120,8 +121,13 @@ def get_dashboard():
     with requests.Session() as session:
         result = search_aggregations(
             session, aggregations, count=True, size=10,
-            sort=[{TIMESTAMP_FIELD: {"order": "desc", "unmapped_type": "date"}}],
-            _source=[TIMESTAMP_FIELD, "sensor_id", "zone", "log_type", *MEASURES],
+            sort=[{"_seq_no": "desc"}],
+            _source=[
+                TIMESTAMP_FIELD, "sensor_id", "zone", "log_type", "message", "level", "log.level",
+                "severity", "status", "service", "source_application", "source_sensor_id",
+                "meter_id", "equipment_id", "room_id", "co2_ppm", "predicted_failure",
+                "sensor_type", "energy_type", "alert_type", "equipment_type", *LOG_MEASURES,
+            ],
         )
         data = result.get("aggregations", {})
         counts = group_buckets(session, {name: data[name] for name in groups if name in data})
@@ -135,5 +141,5 @@ def get_dashboard():
             {"timestamp": bucket["key"], "count": bucket["doc_count"]}
             for bucket in data.get("timeline", {}).get("buckets", [])
         ],
-        "recent_logs": [hit["_source"] for hit in result["hits"]["hits"]],
+        "recent_logs": [table_log(hit) for hit in result["hits"]["hits"]],
     }

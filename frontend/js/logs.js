@@ -1,3 +1,5 @@
+import { createLogRow } from "./log-table.js";
+
 /* =========================================
    Consultation des logs — SmartBuilding
    Connexion API (Elasticsearch) + rendu
@@ -48,12 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let totalPages = 0;
     let requeteEnCours;
     let criteresAppliques = new URLSearchParams();
-
-    const STATUTS = {
-        normal: { libelle: "Normal", classe: "success" },
-        warning: { libelle: "Alerte", classe: "warning" },
-        critical: { libelle: "Critique", classe: "error" }
-    };
 
     function queryParams() {
         const params = new URLSearchParams(criteresAppliques);
@@ -132,51 +128,13 @@ document.addEventListener("DOMContentLoaded", function () {
         tbody.innerHTML = "";
 
         logs.forEach(function (log) {
-            tbody.appendChild(construireLigne(log));
+            tbody.appendChild(createLogRow(log, ouvrirDetails));
         });
     }
 
-    /* Construit une ligne <tr> au nouveau format visuel */
-    function construireLigne(log) {
-        const tr = document.createElement("tr");
-
-        const date = new Date(log["@timestamp"] || log.timestamp || "");
-        const dateAffichee = Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("fr-FR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-        tr.insertCell().textContent = dateAffichee;
-
-        const levelCell = tr.insertCell();
-        const level = log.display_level;
-        const status = Object.hasOwn(STATUTS, level) ? STATUTS[level] : null;
-        if (status) {
-            const badge = document.createElement("span");
-            badge.classList.add("status-badge", status.classe);
-            badge.textContent = status.libelle;
-            levelCell.appendChild(badge);
-        } else {
-            levelCell.textContent = level || "—";
-        }
-        tr.insertCell().textContent = log.display_service || "—";
-        const summary = document.createElement("span");
-        summary.className = "logs-message-preview";
-        summary.textContent = log.display_message || "—";
-        tr.insertCell().appendChild(summary);
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "logs-table-button";
-        button.textContent = "Détails";
-        button.addEventListener("click", () => {
-            logDetailsContent.textContent = JSON.stringify(log, null, 2);
-            logDetails.showModal();
-        });
-        tr.insertCell().appendChild(button);
-        return tr;
+    function ouvrirDetails(log) {
+        logDetailsContent.textContent = JSON.stringify(log, null, 2);
+        logDetails.showModal();
     }
 
     sortButtons.forEach((button) => {
