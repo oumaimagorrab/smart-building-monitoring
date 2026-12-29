@@ -1,4 +1,3 @@
-
 openapi: 3.0.3
 
 info:
@@ -103,7 +102,7 @@ paths:
       tags:
         - Uploads
       summary: Importer un fichier de logs IoT
-      description: Accepte actuellement les fichiers CSV et JSON. Les logs sont validés puis envoyés à Logstash.
+      description: Importe un fichier CSV, JSON ou TXT en UTF-8.
       requestBody:
         required: true
         content:
@@ -116,7 +115,7 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: Fichier CSV ou JSON à importer
+                  description: Fichier CSV, JSON ou TXT à importer (10 Mio maximum)
       responses:
         '200':
           description: Fichier importé avec succès
@@ -143,6 +142,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '413':
+          description: Fichier trop volumineux
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '500':
           description: Erreur serveur ou enregistrement de l'historique
           content:
@@ -161,6 +166,11 @@ paths:
       tags:
         - Uploads
       summary: Consulter l'historique des imports
+      parameters:
+        - name: limit
+          in: query
+          description: Nombre maximal d'imports, du plus récent au plus ancien.
+          schema: {type: integer, minimum: 1, maximum: 50, default: 50}
       responses:
         '200':
           description: Liste des imports
@@ -176,6 +186,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/UploadHistory'
+        '400':
+          description: Limite invalide
+        '503':
+          description: Historique temporairement indisponible
 
   /api/logs:
     get:
@@ -389,6 +403,11 @@ components:
         _id:
           type: string
           example: 674a123456789abcdef12345
+        size_bytes:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: Taille en octets, absente pour les anciens imports.
         filename:
           type: string
           example: building_logs.csv
@@ -411,4 +430,3 @@ components:
         error:
           type: string
           example: Aucun fichier envoyé
-

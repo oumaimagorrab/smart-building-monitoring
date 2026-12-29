@@ -1,5 +1,10 @@
 
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
 class Config:
 
@@ -9,7 +14,8 @@ class Config:
         "MONGO_URI",
         "mongodb://localhost:27017/"
     )
-    MONGO_DATABASE = "smart_building_db"
+    MONGO_DATABASE = os.getenv("MONGO_DATABASE", "smart_building_db")
+    MONGO_TIMEOUT_MS = int(os.getenv("MONGO_TIMEOUT_MS", "3000"))
 
     ELASTICSEARCH_URL = "http://localhost:9200"
 

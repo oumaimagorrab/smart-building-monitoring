@@ -1,3 +1,4 @@
+import json
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -73,7 +74,7 @@ class ImportTests(TestCase):
                 self.assertTrue(all(isinstance(doc["co2"], float) for doc in documents))
                 self.assertEqual({doc["log_type"] for doc in documents}, {"environment"})
                 self.save_history.assert_called_once_with(
-                    filename=name, logs_count=len(values), status="success"
+                    filename=name, size_bytes=(FIXTURES / name).stat().st_size, logs_count=len(values), status="success"
                 )
 
     def test_legacy_files_and_blank_optional_cells(self):
@@ -96,7 +97,7 @@ class ImportTests(TestCase):
                 response = self.upload("bad.json", template % value)
                 self.assertEqual(response.status_code, 400, response.json)
                 self.send_log.assert_not_called()
-                self.save_history.assert_called_with(filename="bad.json", logs_count=0, status="error", error=response.json["error"])
+                self.save_history.assert_called_with(filename="bad.json", size_bytes=len(template % value), logs_count=0, status="error", error=response.json["error"])
 
     def test_empty_and_malformed_txt(self):
         header = b"sensor_id|zone|log_type|co2\n"
@@ -114,7 +115,7 @@ class ImportTests(TestCase):
                 self.assertEqual(response.status_code, 400, response.json)
                 self.assertIn(message, response.json["error"])
                 self.send_log.assert_not_called()
-                self.save_history.assert_called_with(filename=name, logs_count=0, status="error", error=response.json["error"])
+                self.save_history.assert_called_with(filename=name, size_bytes=len(contents), logs_count=0, status="error", error=response.json["error"])
 
 
     def test_incomplete_readings_are_rejected(self):
@@ -142,5 +143,35 @@ class ImportTests(TestCase):
         response = self.upload("logs.csv", (FIXTURES / "logs.csv").read_bytes())
         self.assertEqual(response.status_code, 502)
         self.save_history.assert_called_once_with(
-            filename="logs.csv", logs_count=1, status="error", error=response.json["error"]
+            filename="logs.csv", size_bytes=(FIXTURES / "logs.csv").stat().st_size, logs_count=1, status="error", error=response.json["error"]
         )
+
+    def test_upload_size_and_unsupported_extension(self):
+        from routes.upload_routes import MAX_UPLOAD_BYTES
+
+        for name, content, expected in [
+            ("logs.csv", b"x" * (MAX_UPLOAD_BYTES + 1), 413),
+            ("logs.csv", b"x" * (MAX_UPLOAD_BYTES + 100_000), 413),
+            ("logs.exe", b"abc", 400),
+        ]:
+            with self.subTest(name=name, size=len(content)):
+                response = self.upload(name, content)
+                self.assertEqual(response.status_code, expected)
+                self.assertIn("error", response.json)
+                self.send_log.assert_not_called()
+
+    def test_recent_uploads_with_legacy_history(self):
+        from pymongo.errors import ConnectionFailure
+
+        uploads = [
+            {"filename": "logs.txt", "status": "error", "size_bytes": 98},
+            {"filename": "legacy.csv", "status": "success"},
+        ]
+        with patch("routes.upload_routes.get_upload_history", return_value=uploads) as history:
+            response = self.client.get("/api/uploads?limit=5")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json, {"count": 2, "uploads": uploads})
+            history.assert_called_once_with(limit=5)
+            self.assertEqual(self.client.get("/api/uploads?limit=0").status_code, 400)
+        with patch("routes.upload_routes.get_upload_history", side_effect=ConnectionFailure):
+            self.assertEqual(self.client.get("/api/uploads").status_code, 503)
