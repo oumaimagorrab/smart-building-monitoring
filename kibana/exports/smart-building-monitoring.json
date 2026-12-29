@@ -1,0 +1,264 @@
+[
+  {
+    "attributes": {
+      "name": "Smart Building IoT",
+      "timeFieldName": "@timestamp",
+      "title": "iot-logs-test"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-08T20:36:24.717Z",
+    "id": "sbm-environment-data-view",
+    "managed": false,
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0",
+    "updated_at": "2026-12-08T20:36:24.717Z",
+    "version": "WzExOSwxNF0="
+  },
+  {
+    "attributes": {
+      "description": "Moyenne horaire des valeurs disponibles, en °C.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Température moyenne par heure",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Température moyenne par heure\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\n  \\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\",\\n  \\\"data\\\": {\\n    \\\"url\\\": {\\n      \\\"index\\\": \\\"iot-logs-test\\\",\\n      \\\"body\\\": {\\n        \\\"size\\\": 0,\\n        \\\"aggs\\\": {\\n          \\\"hours\\\": {\\n            \\\"date_histogram\\\": {\\n              \\\"field\\\": \\\"@timestamp\\\",\\n              \\\"fixed_interval\\\": \\\"1h\\\",\\n              \\\"min_doc_count\\\": 1\\n            },\\n            \\\"aggs\\\": {\\n              \\\"average\\\": {\\n                \\\"avg\\\": {\\n                  \\\"field\\\": \\\"temperature\\\"\\n                }\\n              }\\n            }\\n          }\\n        }\\n      },\\n      \\\"%context%\\\": true,\\n      \\\"%timefield%\\\": \\\"@timestamp\\\"\\n    },\\n    \\\"format\\\": {\\n      \\\"property\\\": \\\"aggregations.hours.buckets\\\"\\n    }\\n  },\\n  \\\"mark\\\": {\\n    \\\"type\\\": \\\"line\\\",\\n    \\\"point\\\": true,\\n    \\\"color\\\": \\\"#2853c7\\\"\\n  },\\n  \\\"encoding\\\": {\\n    \\\"x\\\": {\\n      \\\"field\\\": \\\"key\\\",\\n      \\\"type\\\": \\\"temporal\\\",\\n      \\\"title\\\": \\\"Heure\\\"\\n    },\\n    \\\"y\\\": {\\n      \\\"field\\\": \\\"average.value\\\",\\n      \\\"type\\\": \\\"quantitative\\\",\\n      \\\"title\\\": \\\"Température moyenne (°C)\\\",\\n      \\\"scale\\\": {\\n        \\\"zero\\\": false\\n      }\\n    },\\n    \\\"tooltip\\\": [\\n      {\\n        \\\"field\\\": \\\"key\\\",\\n        \\\"type\\\": \\\"temporal\\\",\\n        \\\"title\\\": \\\"Heure\\\"\\n      },\\n      {\\n        \\\"field\\\": \\\"average.value\\\",\\n        \\\"type\\\": \\\"quantitative\\\",\\n        \\\"format\\\": \\\".1f\\\",\\n        \\\"title\\\": \\\"Moyenne (°C)\\\"\\n      }\\n    ]\\n  }\\n}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-08T20:36:24.717Z",
+    "id": "sbm-hourly-temperature",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-08T20:36:24.717Z",
+    "version": "WzgxLDEzXQ=="
+  },
+  {
+    "attributes": {
+      "description": "Alertes déclarées et mesures hors seuil. Chaque document est compté une fois.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Alertes par zone et par heure",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Alertes par zone et par heure\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\n  \\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\",\\n  \\\"data\\\": {\\n    \\\"url\\\": {\\n      \\\"index\\\": \\\"iot-logs-test\\\",\\n      \\\"body\\\": {\\n        \\\"size\\\": 0,\\n        \\\"aggs\\\": {\\n          \\\"zones\\\": {\\n            \\\"terms\\\": {\\n              \\\"field\\\": \\\"zone.keyword\\\",\\n              \\\"size\\\": 30\\n            },\\n            \\\"aggs\\\": {\\n              \\\"hours\\\": {\\n                \\\"date_histogram\\\": {\\n                  \\\"field\\\": \\\"@timestamp\\\",\\n                  \\\"fixed_interval\\\": \\\"1h\\\",\\n                  \\\"min_doc_count\\\": 1\\n                }\\n              }\\n            }\\n          }\\n        },\\n        \\\"query\\\": {\\n          \\\"bool\\\": {\\n            \\\"must\\\": [\\n              \\\"%dashboard_context-must_clause%\\\"\\n            ],\\n            \\\"must_not\\\": [\\n              \\\"%dashboard_context-must_not_clause%\\\"\\n            ],\\n            \\\"filter\\\": [\\n              \\\"%dashboard_context-filter_clause%\\\",\\n              {\\n                \\\"range\\\": {\\n                  \\\"@timestamp\\\": {\\n                    \\\"%timefilter%\\\": true\\n                  }\\n                }\\n              },\\n              {\\n                \\\"bool\\\": {\\n                  \\\"should\\\": [\\n                    {\\n                      \\\"bool\\\": {\\n                        \\\"filter\\\": [\\n                          {\\n                            \\\"term\\\": {\\n                              \\\"log_type.keyword\\\": \\\"alert\\\"\\n                            }\\n                          },\\n                          {\\n                            \\\"terms\\\": {\\n                              \\\"severity\\\": [\\n                                \\\"warning\\\",\\n                                \\\"critical\\\"\\n                              ]\\n                            }\\n                          }\\n                        ]\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"temperature\\\": {\\n                          \\\"lt\\\": 20\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"temperature\\\": {\\n                          \\\"gt\\\": 26\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"temperature\\\": {\\n                          \\\"gt\\\": 30\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"humidity\\\": {\\n                          \\\"lt\\\": 40\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"humidity\\\": {\\n                          \\\"gt\\\": 60\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"humidity\\\": {\\n                          \\\"lt\\\": 30\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"humidity\\\": {\\n                          \\\"gt\\\": 70\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"co2\\\": {\\n                          \\\"gt\\\": 1000\\n                        }\\n                      }\\n                    },\\n                    {\\n                      \\\"range\\\": {\\n                        \\\"co2\\\": {\\n                          \\\"gt\\\": 2000\\n                        }\\n                      }\\n                    }\\n                  ],\\n                  \\\"minimum_should_match\\\": 1\\n                }\\n              }\\n            ]\\n          }\\n        }\\n      }\\n    },\\n    \\\"format\\\": {\\n      \\\"property\\\": \\\"aggregations.zones.buckets\\\"\\n    }\\n  },\\n  \\\"mark\\\": {\\n    \\\"type\\\": \\\"rect\\\",\\n    \\\"tooltip\\\": true\\n  },\\n  \\\"encoding\\\": {\\n    \\\"x\\\": {\\n      \\\"field\\\": \\\"hour.key\\\",\\n      \\\"type\\\": \\\"temporal\\\",\\n      \\\"title\\\": \\\"Heure\\\"\\n    },\\n    \\\"x2\\\": {\\n      \\\"field\\\": \\\"end\\\"\\n    },\\n    \\\"y\\\": {\\n      \\\"field\\\": \\\"key\\\",\\n      \\\"type\\\": \\\"nominal\\\",\\n      \\\"title\\\": \\\"Zone\\\"\\n    },\\n    \\\"color\\\": {\\n      \\\"field\\\": \\\"hour.doc_count\\\",\\n      \\\"type\\\": \\\"quantitative\\\",\\n      \\\"title\\\": \\\"Alertes\\\",\\n      \\\"scale\\\": {\\n        \\\"scheme\\\": \\\"oranges\\\",\\n        \\\"zero\\\": true\\n      }\\n    },\\n    \\\"tooltip\\\": [\\n      {\\n        \\\"field\\\": \\\"key\\\",\\n        \\\"type\\\": \\\"nominal\\\",\\n        \\\"title\\\": \\\"Zone\\\"\\n      },\\n      {\\n        \\\"field\\\": \\\"hour.key\\\",\\n        \\\"type\\\": \\\"temporal\\\",\\n        \\\"title\\\": \\\"Début d’heure\\\"\\n      },\\n      {\\n        \\\"field\\\": \\\"hour.doc_count\\\",\\n        \\\"type\\\": \\\"quantitative\\\",\\n        \\\"title\\\": \\\"Nombre d’alertes\\\"\\n      }\\n    ]\\n  },\\n  \\\"transform\\\": [\\n    {\\n      \\\"flatten\\\": [\\n        \\\"hours.buckets\\\"\\n      ],\\n      \\\"as\\\": [\\n        \\\"hour\\\"\\n      ]\\n    },\\n    {\\n      \\\"calculate\\\": \\\"datum.hour.key + 3600000\\\",\\n      \\\"as\\\": \\\"end\\\"\\n    }\\n  ]\\n}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:37:06.399Z",
+    "id": "sbm-hourly-alerts",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:37:06.399Z",
+    "version": "WzI2NSwxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Dernier relevé de la période, avec horodatage et fraîcheur. Un périmètre de compteurs indépendants peut être configuré pour afficher un total.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Jauge · Puissance électrique (W)",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Jauge · Puissance électrique (W)\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\", \\\"data\\\": {\\\"url\\\": {\\\"index\\\": \\\"iot-logs-test\\\", \\\"body\\\": {\\\"size\\\": 0, \\\"query\\\": {\\\"bool\\\": {\\\"filter\\\": [{\\\"bool\\\": {\\\"minimum_should_match\\\": 1, \\\"should\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"power\\\"}}, {\\\"bool\\\": {\\\"filter\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"energy\\\"}}, {\\\"term\\\": {\\\"energy_type\\\": \\\"electricity\\\"}}]}}]}}, {\\\"range\\\": {\\\"power_w\\\": {\\\"gte\\\": 0}}}, {\\\"exists\\\": {\\\"field\\\": \\\"meter_id\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"zone\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"@timestamp\\\"}}, {\\\"range\\\": {\\\"@timestamp\\\": {\\\"%timefilter%\\\": true}}}, \\\"%dashboard_context-filter_clause%\\\"], \\\"must\\\": [\\\"%dashboard_context-must_clause%\\\"], \\\"must_not\\\": [\\\"%dashboard_context-must_not_clause%\\\"]}}, \\\"aggs\\\": {\\\"reading\\\": {\\\"filters\\\": {\\\"filters\\\": [{\\\"match_all\\\": {}}]}, \\\"aggs\\\": {\\\"latest\\\": {\\\"top_hits\\\": {\\\"size\\\": 1, \\\"sort\\\": [{\\\"@timestamp\\\": \\\"desc\\\"}, {\\\"meter_id\\\": \\\"asc\\\"}], \\\"_source\\\": [\\\"meter_id\\\", \\\"zone\\\", \\\"power_w\\\", \\\"@timestamp\\\"]}}}}}}}, \\\"format\\\": {\\\"property\\\": \\\"aggregations.reading.buckets\\\"}}, \\\"transform\\\": [{\\\"calculate\\\": \\\"datum.doc_count ? datum.latest.hits.hits[0]._source : null\\\", \\\"as\\\": \\\"meter\\\"}, {\\\"calculate\\\": \\\"datum.meter && now() - toNumber(toDate(datum.meter['@timestamp'])) <= 900000\\\", \\\"as\\\": \\\"fresh\\\"}, {\\\"calculate\\\": \\\"datum.meter ? format(datum.meter.power_w, ',.2f') + ' W' : 'Aucun relevé électrique'\\\", \\\"as\\\": \\\"label\\\"}, {\\\"calculate\\\": \\\"datum.meter ? datum.meter.meter_id + ' · ' + timeFormat(toDate(datum.meter['@timestamp']), '%d/%m/%Y %H:%M') + (datum.fresh ? ' · Récent' : ' · Historique') : 'Vérifiez la période du dashboard'\\\", \\\"as\\\": \\\"caption\\\"}], \\\"layer\\\": [{\\\"mark\\\": {\\\"type\\\": \\\"bar\\\", \\\"size\\\": 18, \\\"color\\\": \\\"#e4eaf4\\\"}, \\\"encoding\\\": {\\\"x\\\": {\\\"datum\\\": 5000, \\\"type\\\": \\\"quantitative\\\", \\\"axis\\\": null, \\\"scale\\\": {\\\"domain\\\": [0, 5000], \\\"clamp\\\": true}}}}, {\\\"transform\\\": [{\\\"filter\\\": \\\"datum.meter\\\"}], \\\"mark\\\": {\\\"type\\\": \\\"bar\\\", \\\"size\\\": 18}, \\\"encoding\\\": {\\\"x\\\": {\\\"field\\\": \\\"meter.power_w\\\", \\\"type\\\": \\\"quantitative\\\", \\\"axis\\\": null, \\\"scale\\\": {\\\"domain\\\": [0, 5000], \\\"clamp\\\": true}}, \\\"color\\\": {\\\"condition\\\": {\\\"test\\\": \\\"datum.fresh\\\", \\\"value\\\": \\\"#2853c7\\\"}, \\\"value\\\": \\\"#71849f\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"meter.meter_id\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"meter.zone\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"meter.power_w\\\", \\\"type\\\": \\\"quantitative\\\", \\\"title\\\": \\\"Puissance (W)\\\"}]}}, {\\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"fontSize\\\": 20, \\\"fontWeight\\\": \\\"bold\\\", \\\"dy\\\": -27}, \\\"encoding\\\": {\\\"text\\\": {\\\"field\\\": \\\"label\\\"}}}, {\\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"fontSize\\\": 12, \\\"dy\\\": 27}, \\\"encoding\\\": {\\\"text\\\": {\\\"field\\\": \\\"caption\\\"}}}]}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:42:24.655Z",
+    "id": "sbm-power-gauge",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:42:24.655Z",
+    "version": "WzI3MiwxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Moyennes des relevés par intervalle et par zone, sans somme des compteurs.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Évolution de la puissance par zone",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Évolution de la puissance par zone\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\", \\\"data\\\": {\\\"url\\\": {\\\"index\\\": \\\"iot-logs-test\\\", \\\"body\\\": {\\\"size\\\": 0, \\\"query\\\": {\\\"bool\\\": {\\\"filter\\\": [{\\\"bool\\\": {\\\"minimum_should_match\\\": 1, \\\"should\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"power\\\"}}, {\\\"bool\\\": {\\\"filter\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"energy\\\"}}, {\\\"term\\\": {\\\"energy_type\\\": \\\"electricity\\\"}}]}}]}}, {\\\"range\\\": {\\\"power_w\\\": {\\\"gte\\\": 0}}}, {\\\"exists\\\": {\\\"field\\\": \\\"meter_id\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"zone\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"@timestamp\\\"}}, {\\\"range\\\": {\\\"@timestamp\\\": {\\\"%timefilter%\\\": true}}}, \\\"%dashboard_context-filter_clause%\\\"], \\\"must\\\": [\\\"%dashboard_context-must_clause%\\\"], \\\"must_not\\\": [\\\"%dashboard_context-must_not_clause%\\\"]}}, \\\"aggs\\\": {\\\"series\\\": {\\\"terms\\\": {\\\"field\\\": \\\"zone.keyword\\\", \\\"size\\\": 30}, \\\"aggs\\\": {\\\"periods\\\": {\\\"auto_date_histogram\\\": {\\\"field\\\": \\\"@timestamp\\\", \\\"buckets\\\": 60}, \\\"aggs\\\": {\\\"average\\\": {\\\"avg\\\": {\\\"field\\\": \\\"power_w\\\"}}}}}}}}}, \\\"format\\\": {\\\"property\\\": \\\"aggregations.series.buckets\\\"}}, \\\"transform\\\": [{\\\"flatten\\\": [\\\"periods.buckets\\\"], \\\"as\\\": [\\\"period\\\"]}, {\\\"filter\\\": \\\"isValid(datum.period.average.value)\\\"}], \\\"mark\\\": {\\\"type\\\": \\\"point\\\", \\\"filled\\\": true}, \\\"encoding\\\": {\\\"x\\\": {\\\"field\\\": \\\"period.key\\\", \\\"type\\\": \\\"temporal\\\", \\\"title\\\": \\\"Heure\\\"}, \\\"y\\\": {\\\"field\\\": \\\"period.average.value\\\", \\\"type\\\": \\\"quantitative\\\", \\\"title\\\": \\\"Puissance moyenne (W)\\\"}, \\\"color\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"title\\\": \\\"Zone\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"key\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"period.key\\\", \\\"type\\\": \\\"temporal\\\", \\\"title\\\": \\\"Début de l’intervalle\\\"}, {\\\"field\\\": \\\"period.average.value\\\", \\\"format\\\": \\\".2f\\\", \\\"title\\\": \\\"Moyenne (W)\\\"}]}}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:37:06.399Z",
+    "id": "sbm-power-by-zone",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:37:06.399Z",
+    "version": "WzI2NywxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Moyennes par intervalle et par compteur.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Évolution de la puissance par compteur",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Évolution de la puissance par compteur\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\", \\\"data\\\": {\\\"url\\\": {\\\"index\\\": \\\"iot-logs-test\\\", \\\"body\\\": {\\\"size\\\": 0, \\\"query\\\": {\\\"bool\\\": {\\\"filter\\\": [{\\\"bool\\\": {\\\"minimum_should_match\\\": 1, \\\"should\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"power\\\"}}, {\\\"bool\\\": {\\\"filter\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"energy\\\"}}, {\\\"term\\\": {\\\"energy_type\\\": \\\"electricity\\\"}}]}}]}}, {\\\"range\\\": {\\\"power_w\\\": {\\\"gte\\\": 0}}}, {\\\"exists\\\": {\\\"field\\\": \\\"meter_id\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"zone\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"@timestamp\\\"}}, {\\\"range\\\": {\\\"@timestamp\\\": {\\\"%timefilter%\\\": true}}}, \\\"%dashboard_context-filter_clause%\\\"], \\\"must\\\": [\\\"%dashboard_context-must_clause%\\\"], \\\"must_not\\\": [\\\"%dashboard_context-must_not_clause%\\\"]}}, \\\"aggs\\\": {\\\"series\\\": {\\\"terms\\\": {\\\"field\\\": \\\"meter_id\\\", \\\"size\\\": 30}, \\\"aggs\\\": {\\\"periods\\\": {\\\"auto_date_histogram\\\": {\\\"field\\\": \\\"@timestamp\\\", \\\"buckets\\\": 60}, \\\"aggs\\\": {\\\"average\\\": {\\\"avg\\\": {\\\"field\\\": \\\"power_w\\\"}}}}}}}}}, \\\"format\\\": {\\\"property\\\": \\\"aggregations.series.buckets\\\"}}, \\\"transform\\\": [{\\\"flatten\\\": [\\\"periods.buckets\\\"], \\\"as\\\": [\\\"period\\\"]}, {\\\"filter\\\": \\\"isValid(datum.period.average.value)\\\"}], \\\"mark\\\": {\\\"type\\\": \\\"point\\\", \\\"filled\\\": true}, \\\"encoding\\\": {\\\"x\\\": {\\\"field\\\": \\\"period.key\\\", \\\"type\\\": \\\"temporal\\\", \\\"title\\\": \\\"Heure\\\"}, \\\"y\\\": {\\\"field\\\": \\\"period.average.value\\\", \\\"type\\\": \\\"quantitative\\\", \\\"title\\\": \\\"Puissance moyenne (W)\\\"}, \\\"color\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"title\\\": \\\"Compteur\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"key\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"period.key\\\", \\\"type\\\": \\\"temporal\\\", \\\"title\\\": \\\"Début de l’intervalle\\\"}, {\\\"field\\\": \\\"period.average.value\\\", \\\"format\\\": \\\".2f\\\", \\\"title\\\": \\\"Moyenne (W)\\\"}]}}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:37:06.399Z",
+    "id": "sbm-power-by-meter",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:37:06.399Z",
+    "version": "WzI2OCwxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Dernière mesure sur la période sélectionnée, jusqu’à 30 compteurs.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Dernières mesures de puissance",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Dernières mesures de puissance\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\", \\\"data\\\": {\\\"url\\\": {\\\"index\\\": \\\"iot-logs-test\\\", \\\"body\\\": {\\\"size\\\": 0, \\\"query\\\": {\\\"bool\\\": {\\\"filter\\\": [{\\\"bool\\\": {\\\"minimum_should_match\\\": 1, \\\"should\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"power\\\"}}, {\\\"bool\\\": {\\\"filter\\\": [{\\\"term\\\": {\\\"log_type.keyword\\\": \\\"energy\\\"}}, {\\\"term\\\": {\\\"energy_type\\\": \\\"electricity\\\"}}]}}]}}, {\\\"range\\\": {\\\"power_w\\\": {\\\"gte\\\": 0}}}, {\\\"exists\\\": {\\\"field\\\": \\\"meter_id\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"zone\\\"}}, {\\\"exists\\\": {\\\"field\\\": \\\"@timestamp\\\"}}, {\\\"range\\\": {\\\"@timestamp\\\": {\\\"%timefilter%\\\": true}}}, \\\"%dashboard_context-filter_clause%\\\"], \\\"must\\\": [\\\"%dashboard_context-must_clause%\\\"], \\\"must_not\\\": [\\\"%dashboard_context-must_not_clause%\\\"]}}, \\\"aggs\\\": {\\\"meters\\\": {\\\"terms\\\": {\\\"field\\\": \\\"meter_id\\\", \\\"size\\\": 30, \\\"order\\\": {\\\"_key\\\": \\\"asc\\\"}}, \\\"aggs\\\": {\\\"latest\\\": {\\\"top_hits\\\": {\\\"size\\\": 1, \\\"sort\\\": [{\\\"@timestamp\\\": \\\"desc\\\"}], \\\"_source\\\": [\\\"meter_id\\\", \\\"zone\\\", \\\"power_w\\\", \\\"@timestamp\\\"]}}}}}}}, \\\"format\\\": {\\\"property\\\": \\\"aggregations.meters.buckets\\\"}}, \\\"transform\\\": [{\\\"calculate\\\": \\\"datum.latest.hits.hits[0]._source\\\", \\\"as\\\": \\\"reading\\\"}], \\\"hconcat\\\": [{\\\"title\\\": {\\\"text\\\": \\\"Compteur\\\", \\\"anchor\\\": \\\"start\\\"}, \\\"width\\\": 145, \\\"height\\\": {\\\"step\\\": 22}, \\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"align\\\": \\\"left\\\", \\\"limit\\\": 139}, \\\"encoding\\\": {\\\"x\\\": {\\\"value\\\": 3}, \\\"y\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"sort\\\": \\\"ascending\\\", \\\"axis\\\": null}, \\\"text\\\": {\\\"field\\\": \\\"reading.meter_id\\\", \\\"type\\\": \\\"nominal\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"reading.meter_id\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"reading.zone\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"reading.power_w\\\", \\\"title\\\": \\\"Puissance (W)\\\"}, {\\\"field\\\": \\\"reading.@timestamp\\\", \\\"title\\\": \\\"Horodatage (UTC)\\\"}]}}, {\\\"title\\\": {\\\"text\\\": \\\"Zone\\\", \\\"anchor\\\": \\\"start\\\"}, \\\"width\\\": 190, \\\"height\\\": {\\\"step\\\": 22}, \\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"align\\\": \\\"left\\\", \\\"limit\\\": 184}, \\\"encoding\\\": {\\\"x\\\": {\\\"value\\\": 3}, \\\"y\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"sort\\\": \\\"ascending\\\", \\\"axis\\\": null}, \\\"text\\\": {\\\"field\\\": \\\"reading.zone\\\", \\\"type\\\": \\\"nominal\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"reading.meter_id\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"reading.zone\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"reading.power_w\\\", \\\"title\\\": \\\"Puissance (W)\\\"}, {\\\"field\\\": \\\"reading.@timestamp\\\", \\\"title\\\": \\\"Horodatage (UTC)\\\"}]}}, {\\\"title\\\": {\\\"text\\\": \\\"Puissance (W)\\\", \\\"anchor\\\": \\\"start\\\"}, \\\"width\\\": 110, \\\"height\\\": {\\\"step\\\": 22}, \\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"align\\\": \\\"left\\\", \\\"limit\\\": 104}, \\\"encoding\\\": {\\\"x\\\": {\\\"value\\\": 3}, \\\"y\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"sort\\\": \\\"ascending\\\", \\\"axis\\\": null}, \\\"text\\\": {\\\"field\\\": \\\"reading.power_w\\\", \\\"type\\\": \\\"quantitative\\\", \\\"format\\\": \\\".2f\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"reading.meter_id\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"reading.zone\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"reading.power_w\\\", \\\"title\\\": \\\"Puissance (W)\\\"}, {\\\"field\\\": \\\"reading.@timestamp\\\", \\\"title\\\": \\\"Horodatage (UTC)\\\"}]}}, {\\\"title\\\": {\\\"text\\\": \\\"Horodatage (UTC)\\\", \\\"anchor\\\": \\\"start\\\"}, \\\"width\\\": 175, \\\"height\\\": {\\\"step\\\": 22}, \\\"mark\\\": {\\\"type\\\": \\\"text\\\", \\\"align\\\": \\\"left\\\", \\\"limit\\\": 169}, \\\"encoding\\\": {\\\"x\\\": {\\\"value\\\": 3}, \\\"y\\\": {\\\"field\\\": \\\"key\\\", \\\"type\\\": \\\"nominal\\\", \\\"sort\\\": \\\"ascending\\\", \\\"axis\\\": null}, \\\"text\\\": {\\\"field\\\": \\\"reading.@timestamp\\\", \\\"type\\\": \\\"nominal\\\"}, \\\"tooltip\\\": [{\\\"field\\\": \\\"reading.meter_id\\\", \\\"title\\\": \\\"Compteur\\\"}, {\\\"field\\\": \\\"reading.zone\\\", \\\"title\\\": \\\"Zone\\\"}, {\\\"field\\\": \\\"reading.power_w\\\", \\\"title\\\": \\\"Puissance (W)\\\"}, {\\\"field\\\": \\\"reading.@timestamp\\\", \\\"title\\\": \\\"Horodatage (UTC)\\\"}]}}], \\\"config\\\": {\\\"view\\\": {\\\"stroke\\\": null}}}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:37:06.399Z",
+    "id": "sbm-power-latest",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:37:06.399Z",
+    "version": "WzI2OSwxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Dernier relevé de chauffage sur la période sélectionnée, par compteur. Cette valeur représente un relevé individuel.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[],\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+      },
+      "title": "Énergie consommée · Chauffage (kWh)",
+      "uiStateJSON": "{}",
+      "visState": "{\"title\":\"Énergie consommée · Chauffage (kWh)\",\"type\":\"vega\",\"params\":{\"spec\":\"{\\n  \\\"$schema\\\": \\\"https://vega.github.io/schema/vega-lite/v5.json\\\",\\n  \\\"data\\\": {\\n    \\\"url\\\": {\\n      \\\"index\\\": \\\"iot-logs-test\\\",\\n      \\\"body\\\": {\\n        \\\"size\\\": 0,\\n        \\\"aggs\\\": {\\n          \\\"reading\\\": {\\n            \\\"filters\\\": {\\n              \\\"filters\\\": [\\n                {\\n                  \\\"match_all\\\": {}\\n                }\\n              ]\\n            },\\n            \\\"aggs\\\": {\\n              \\\"latest\\\": {\\n                \\\"top_hits\\\": {\\n                  \\\"size\\\": 1,\\n                  \\\"sort\\\": [\\n                    {\\n                      \\\"@timestamp\\\": \\\"desc\\\"\\n                    },\\n                    {\\n                      \\\"meter_id\\\": \\\"asc\\\"\\n                    }\\n                  ],\\n                  \\\"_source\\\": [\\n                    \\\"heating_kwh\\\",\\n                    \\\"meter_id\\\",\\n                    \\\"zone\\\",\\n                    \\\"@timestamp\\\"\\n                  ]\\n                }\\n              }\\n            }\\n          }\\n        },\\n        \\\"query\\\": {\\n          \\\"bool\\\": {\\n            \\\"must\\\": [\\n              \\\"%dashboard_context-must_clause%\\\"\\n            ],\\n            \\\"must_not\\\": [\\n              \\\"%dashboard_context-must_not_clause%\\\"\\n            ],\\n            \\\"filter\\\": [\\n              \\\"%dashboard_context-filter_clause%\\\",\\n              {\\n                \\\"range\\\": {\\n                  \\\"@timestamp\\\": {\\n                    \\\"%timefilter%\\\": true\\n                  }\\n                }\\n              },\\n              {\\n                \\\"term\\\": {\\n                  \\\"log_type.keyword\\\": \\\"energy\\\"\\n                }\\n              },\\n              {\\n                \\\"term\\\": {\\n                  \\\"energy_type\\\": \\\"heating\\\"\\n                }\\n              },\\n              {\\n                \\\"exists\\\": {\\n                  \\\"field\\\": \\\"heating_kwh\\\"\\n                }\\n              }\\n            ]\\n          }\\n        }\\n      }\\n    },\\n    \\\"format\\\": {\\n      \\\"property\\\": \\\"aggregations.reading.buckets\\\"\\n    }\\n  },\\n  \\\"mark\\\": {\\n    \\\"type\\\": \\\"text\\\",\\n    \\\"fontSize\\\": 16,\\n    \\\"fontWeight\\\": \\\"bold\\\"\\n  },\\n  \\\"encoding\\\": {\\n    \\\"text\\\": {\\n      \\\"field\\\": \\\"label\\\",\\n      \\\"type\\\": \\\"nominal\\\"\\n    },\\n    \\\"tooltip\\\": [\\n      {\\n        \\\"field\\\": \\\"reading.meter_id\\\",\\n        \\\"title\\\": \\\"Compteur\\\"\\n      },\\n      {\\n        \\\"field\\\": \\\"reading.zone\\\",\\n        \\\"title\\\": \\\"Zone\\\"\\n      },\\n      {\\n        \\\"field\\\": \\\"reading.@timestamp\\\",\\n        \\\"type\\\": \\\"temporal\\\",\\n        \\\"title\\\": \\\"Date du relevé\\\"\\n      }\\n    ]\\n  },\\n  \\\"transform\\\": [\\n    {\\n      \\\"calculate\\\": \\\"datum.doc_count ? datum.latest.hits.hits[0]._source : null\\\",\\n      \\\"as\\\": \\\"reading\\\"\\n    },\\n    {\\n      \\\"calculate\\\": \\\"datum.reading ? format(datum.reading.heating_kwh, '.2f') + ' kWh · ' + datum.reading.meter_id + ' · ' + timeFormat(toDate(datum.reading['@timestamp']), '%d/%m/%Y %H:%M') : 'Aucun relevé de chauffage sur cette période'\\\",\\n      \\\"as\\\": \\\"label\\\"\\n    }\\n  ]\\n}\"},\"aggs\":[]}"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:47:05.528Z",
+    "id": "sbm-energy-pending",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-environment-data-view",
+        "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "visualization",
+    "typeMigrationVersion": "8.5.0",
+    "updated_at": "2026-12-29T21:47:05.528Z",
+    "version": "WzI3OCwxNl0="
+  },
+  {
+    "attributes": {
+      "description": "Relevés IoT : environnement et supervision électrique.",
+      "kibanaSavedObjectMeta": {
+        "searchSourceJSON": "{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[]}"
+      },
+      "optionsJSON": "{\"useMargins\": true, \"hidePanelTitles\": false}",
+      "panelsJSON": "[{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":0,\"y\":0,\"w\":48,\"h\":15,\"i\":\"panel_0\"},\"panelIndex\":\"panel_0\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_0\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":0,\"y\":15,\"w\":28,\"h\":17,\"i\":\"panel_1\"},\"panelIndex\":\"panel_1\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_1\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":28,\"y\":15,\"w\":20,\"h\":17,\"i\":\"panel_2\"},\"panelIndex\":\"panel_2\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_2\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":0,\"y\":42,\"w\":24,\"h\":16,\"i\":\"panel_3\"},\"panelIndex\":\"panel_3\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_3\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":24,\"y\":42,\"w\":24,\"h\":16,\"i\":\"panel_4\"},\"panelIndex\":\"panel_4\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_4\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":0,\"y\":58,\"w\":48,\"h\":19,\"i\":\"panel_5\"},\"panelIndex\":\"panel_5\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_5\"},{\"version\":\"8.19.23\",\"type\":\"visualization\",\"gridData\":{\"x\":0,\"y\":32,\"w\":48,\"h\":10,\"i\":\"panel_6\"},\"panelIndex\":\"panel_6\",\"embeddableConfig\":{\"enhancements\":{}},\"panelRefName\":\"panel_panel_6\"}]",
+      "refreshInterval": {
+        "pause": false,
+        "value": 60000
+      },
+      "timeFrom": "now-30d",
+      "timeRestore": true,
+      "timeTo": "now",
+      "title": "Smart Building Monitoring",
+      "version": 1
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-29T21:47:05.528Z",
+    "id": "smart-building-environment",
+    "managed": false,
+    "references": [
+      {
+        "id": "sbm-hourly-temperature",
+        "name": "panel_0:panel_panel_0",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-hourly-alerts",
+        "name": "panel_1:panel_panel_1",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-power-gauge",
+        "name": "panel_2:panel_panel_2",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-power-by-zone",
+        "name": "panel_3:panel_panel_3",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-power-by-meter",
+        "name": "panel_4:panel_panel_4",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-power-latest",
+        "name": "panel_5:panel_panel_5",
+        "type": "visualization"
+      },
+      {
+        "id": "sbm-energy-pending",
+        "name": "panel_6:panel_panel_6",
+        "type": "visualization"
+      }
+    ],
+    "type": "dashboard",
+    "typeMigrationVersion": "10.3.0",
+    "updated_at": "2026-12-29T21:47:05.528Z",
+    "version": "WzI3OSwxNl0="
+  }
+]

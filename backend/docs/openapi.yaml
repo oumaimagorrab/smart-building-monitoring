@@ -442,6 +442,22 @@ paths:
         '503':
           description: Elasticsearch indisponible
 
+  /api/kibana/dashboard:
+    get:
+      tags: [General]
+      summary: Vérifier la disponibilité du Dashboard Kibana
+      responses:
+        '200':
+          description: Dashboard disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dashboard_id: {type: string}
+        '503':
+          description: Dashboard absent ou Kibana indisponible
+
 components:
   schemas:
 

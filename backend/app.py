@@ -11,6 +11,7 @@ from flask_wtf.csrf import CSRFError, CSRFProtect, generate_csrf
 from routes.upload_routes import MAX_UPLOAD_BYTES, upload_bp
 from routes.log_routes import log_bp
 from routes.dashboard_routes import dashboard_bp
+from routes.kibana_routes import kibana_bp
 from routes.statistics_routes import statistics_bp
 from services.mongodb_service import check_connection
 
@@ -72,6 +73,7 @@ def handle_csrf_error(error):
 app.register_blueprint(upload_bp)
 app.register_blueprint(log_bp)
 app.register_blueprint(dashboard_bp)
+app.register_blueprint(kibana_bp)
 app.register_blueprint(statistics_bp)
 
 
