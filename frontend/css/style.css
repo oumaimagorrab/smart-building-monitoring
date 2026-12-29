@@ -2689,3 +2689,8 @@ th[aria-sort="descending"] .logs-sort::after { content: " ↓"; }
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+.dashboard-page .status-badge.warning {
+    background: #fff3db;
+    color: #854500;
+}

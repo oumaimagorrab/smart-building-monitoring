@@ -208,16 +208,17 @@ Voir [le schéma des collections et la configuration](backend/docs/mongodb.md).
 
 ## Pipelines Logstash
 
-Compose charge les deux entrées de [pipelines.yml](logstash/pipelines.yml).
+Compose charge les trois entrées de [pipelines.yml](logstash/pipelines.yml).
 Flask valide le fichier avant tout envoi. Il transmet chaque enregistrement
 à une seule entrée HTTP.
 
 | Configuration | Entrée | Traitement |
 | --- | --- | --- |
 | [CSV](logstash/pipeline/csv-pipeline.conf) | 8082 sur l’hôte et dans le conteneur | Flask sérialise les colonnes validées dans un ordre fixe. Le filtre csv extrait les champs et le filtre json préserve les colonnes supplémentaires. Le filtre date lit l’horodatage ISO 8601 fourni. |
-| [JSON](logstash/pipeline/json-pipeline.conf) | 8081 sur l’hôte, 8080 dans le conteneur | Le filtre json décode l’objet envoyé par Flask. Le filtre date normalise son horodatage ISO 8601. Les relevés TXT validés empruntent cette entrée sous forme JSON et reçoivent le tag txt. |
+| [JSON](logstash/pipeline/json-pipeline.conf) | 8081 sur l’hôte, 8080 dans le conteneur | Le filtre json décode l’objet envoyé par Flask. Le filtre date normalise son horodatage ISO 8601. |
+| [TXT](logstash/pipeline/txt-pipeline.conf) | 8083 sur l’hôte et dans le conteneur | Flask lit l’en-tête et les colonnes séparées par une barre verticale. Il transmet les relevés validés à l’entrée TXT. Le pipeline ajoute leur provenance et transmet le relevé à la normalisation commune avant indexation. |
 
-Les deux pipelines convertissent les mesures numériques avec mutate, ajoutent
+Les étapes de normalisation convertissent les mesures numériques avec mutate, ajoutent
 le format et le tag parsed aux événements traités et renseignent
 source_application. Les relevés horodatés conservent l’instant fourni. Les
 relevés sans date utilisent l’instant de réception. Les champs structurés ne
@@ -229,16 +230,17 @@ journalise le pipeline et les tags de rejet. Une réponse HTTP de Logstash
 confirme la mise en file. Les erreurs détectées par Flask avant l’envoi sont
 renvoyées à l’utilisateur et enregistrées dans l’historique MongoDB.
 
-Chaque pipeline possède une file persistante de 128 Mio et sa DLQ dans le
-volume logstash_data. La sortie Elasticsearch réessaie en cas de coupure.
+Chaque pipeline possède une file persistante de 128 Mio dans le volume
+logstash_data. Les sorties Elasticsearch disposent d’une DLQ et réessaient
+en cas de coupure.
 Les erreurs de document non récupérables prises en charge par la DLQ restent
 sur disque pour inspection. Une requête HTTP dont l’issue est ambiguë ne fait
 pas l’objet d’un nouvel envoi automatique par Flask. Le rejeu après arrêt
 brutal de Logstash suit la sémantique au moins une fois de la file persistante.
 
 Les URL d’ingestion Flask peuvent être adaptées avec LOGSTASH_URL et
-LOGSTASH_CSV_URL. Pour une instance de test, Logstash accepte LOGSTASH_ES_URL,
-LOGSTASH_INDEX et LOGSTASH_ERROR_INDEX. Vérifier les deux pipelines via
+LOGSTASH_CSV_URL et LOGSTASH_TXT_URL. Pour une instance de test, Logstash accepte LOGSTASH_ES_URL,
+LOGSTASH_INDEX et LOGSTASH_ERROR_INDEX. Vérifier les trois pipelines via
 GET http://localhost:9600/_node/stats/pipelines.
 
 ## Configuration Elasticsearch

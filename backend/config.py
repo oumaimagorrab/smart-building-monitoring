@@ -21,6 +21,7 @@ class Config:
 
     LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://localhost:8081")
     LOGSTASH_CSV_URL = os.getenv("LOGSTASH_CSV_URL", "http://localhost:8082")
+    LOGSTASH_TXT_URL = os.getenv("LOGSTASH_TXT_URL", "http://localhost:8083")
     KIBANA_URL = os.getenv("KIBANA_URL", "http://localhost:5601")
 
     # Seuils de demonstration pour des locaux de type bureau.

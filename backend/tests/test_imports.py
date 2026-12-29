@@ -226,3 +226,15 @@ class ImportTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("CSV invalide", response.json["error"])
         self.send_log.assert_not_called()
+
+    def test_txt_is_forwarded_to_its_dedicated_listener(self):
+        from config import Config
+        from services.logstash_service import send_log
+
+        log = {"log_type": "sensor", "sensor_type": "temperature", "temperature": 23}
+        with patch("services.logstash_service.requests.post") as post:
+            self.assertTrue(send_log(log, source_format="txt"))
+            post.assert_called_once_with(
+                Config.LOGSTASH_TXT_URL, json=log,
+                headers={"X-SBM-Format": "txt"}, timeout=5,
+            )
