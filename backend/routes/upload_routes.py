@@ -7,7 +7,7 @@ from werkzeug.utils import secure_filename
 from services.file_service import read_file
 from services.logstash_service import send_log
 from services.mongodb_service import save_upload_history, get_upload_history
-from utils.validators import validate_logs
+from utils.validators import normalize_log, validate_logs
 
 upload_bp = Blueprint("upload", __name__)
 
@@ -69,10 +69,8 @@ def upload_file():
             return failed_upload(filename, size_bytes, error, 400)
 
         for log in logs:
-            if 'co2' in log:
-                log['co2'] = float(log['co2'])
-                log['log_type'] = 'environment'
-            if not send_log(log):
+            normalize_log(log)
+            if not send_log(log, source_format=extension[1:]):
                 return failed_upload(filename, size_bytes, "Erreur lors de l'envoi des logs à Logstash", 502, sent_count)
             sent_count += 1
 

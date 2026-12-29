@@ -19,7 +19,8 @@ class Config:
 
     ELASTICSEARCH_URL = "http://localhost:9200"
 
-    LOGSTASH_URL = "http://localhost:8081"
+    LOGSTASH_URL = os.getenv("LOGSTASH_URL", "http://localhost:8081")
+    LOGSTASH_CSV_URL = os.getenv("LOGSTASH_CSV_URL", "http://localhost:8082")
 
     # Seuils de demonstration pour des locaux de type bureau.
     # Chaque niveau indique (borne basse, borne haute), bornes incluses.

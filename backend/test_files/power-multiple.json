@@ -1,0 +1,38 @@
+[
+  {
+    "meter_id": "test-meter-cvc",
+    "zone": "Ventilation - rez-de-chaussée",
+    "power_w": 1365,
+    "@timestamp": "2026-12-08T11:04:00+01:00"
+  },
+  {
+    "meter_id": "test-meter-bureaux",
+    "zone": "Bureaux - étage 1",
+    "power_w": 740,
+    "@timestamp": "2026-12-08T09:58:00Z"
+  },
+  {
+    "meter_id": "test-meter-eclairage",
+    "zone": "Éclairage - parking",
+    "power_w": 260.25,
+    "@timestamp": "2026-12-08T10:05:00Z"
+  },
+  {
+    "meter_id": "test-meter-cvc",
+    "zone": "Ventilation - rez-de-chaussée",
+    "power_w": 1150.25,
+    "@timestamp": "2026-12-08T10:58:00+01:00"
+  },
+  {
+    "meter_id": "test-meter-bureaux",
+    "zone": "Bureaux - étage 1",
+    "power_w": 910.5,
+    "@timestamp": "2026-12-08T10:06:00Z"
+  },
+  {
+    "meter_id": "test-meter-eclairage",
+    "zone": "Éclairage - parking",
+    "power_w": 310,
+    "@timestamp": "2026-12-08T10:00:00Z"
+  }
+]

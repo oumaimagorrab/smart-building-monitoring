@@ -1,0 +1,6 @@
+{
+  "meter_id": "meter-01",
+  "zone": "Zone A",
+  "power_w": 850,
+  "@timestamp": "2026-12-08T10:00:00Z"
+}

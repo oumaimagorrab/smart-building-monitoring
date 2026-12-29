@@ -102,7 +102,13 @@ paths:
       tags:
         - Uploads
       summary: Importer un fichier de logs IoT
-      description: Importe un fichier CSV, JSON ou TXT en UTF-8.
+      description: >
+        Importe les catégories sensor, alert, maintenance, energy et occupancy en CSV, JSON ou TXT.
+        Le JSON est un objet ou un tableau d'objets, y compris de catégories différentes.
+        Les relevés historiques environment et power restent compatibles.
+        Un relevé de puissance exige meter_id, zone, power_w (watts, nombre
+        strictement positif) et '@timestamp' (ISO 8601 avec fuseau).
+        Il est transmis à Logstash avec log_type power.
       requestBody:
         required: true
         content:

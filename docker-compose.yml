@@ -19,8 +19,13 @@ services:
     container_name: logstash
     ports:
       - "8081:8080"
+      - "127.0.0.1:8082:8082"
       - "9600:9600"
+    environment:
+      LS_JAVA_OPTS: "-Xms512m -Xmx512m"
     volumes:
+      - ./logstash/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - logstash_data:/usr/share/logstash/data
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
     depends_on:
       - elasticsearch
@@ -60,6 +65,7 @@ services:
 volumes:
   elasticsearch_data:
   mongodb_data:
+  logstash_data:
 
 networks:
   iot-network:

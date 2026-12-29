@@ -69,6 +69,8 @@ class ImportTests(TestCase):
                 response = self.upload(name, (FIXTURES / name).read_bytes())
                 self.assertEqual(response.status_code, 200, response.json)
                 self.assertEqual(response.json["logs_count"], len(values))
+                self.assertTrue(all(call.kwargs["source_format"] == name.rsplit(".", 1)[1]
+                                    for call in self.send_log.call_args_list))
                 documents = [call.args[0] for call in self.send_log.call_args_list]
                 self.assertEqual([doc["co2"] for doc in documents], values)
                 self.assertTrue(all(isinstance(doc["co2"], float) for doc in documents))
@@ -146,6 +148,48 @@ class ImportTests(TestCase):
             filename="logs.csv", size_bytes=(FIXTURES / "logs.csv").stat().st_size, logs_count=1, status="error", error=response.json["error"]
         )
 
+    def test_imports_power_reading_with_original_timestamp(self):
+        raw = (FIXTURES / "power-example.json").read_bytes()
+        response = self.upload("power-example.json", raw)
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertEqual(response.json["logs_count"], 1)
+        expected = json.loads(raw)
+        expected["power_w"] = 850.0
+        expected["log_type"] = "power"
+        self.send_log.assert_called_once_with(expected, source_format='json')
+        self.assertIsInstance(self.send_log.call_args.args[0]["power_w"], float)
+
+    def test_imports_multiple_independent_power_meters(self):
+        raw = (FIXTURES / "power-multiple.json").read_bytes()
+        records = json.loads(raw)
+        response = self.upload("power-multiple.json", raw)
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertEqual(response.json["logs_count"], 6)
+        expected = [{**row, "power_w": float(row["power_w"]), "log_type": "power"} for row in records]
+        self.assertEqual([call.args[0] for call in self.send_log.call_args_list], expected)
+        self.assertEqual(len({row["meter_id"] for row in records}), 3)
+        self.save_history.assert_called_once_with(
+            filename="power-multiple.json", size_bytes=len(raw), logs_count=6, status="success"
+        )
+
+    def test_rejects_invalid_power_readings_before_sending(self):
+        raw = (FIXTURES / "power-invalid.json").read_bytes()
+        cases = json.loads(raw)
+        fields = (
+            "power_w", "power_w", "power_w", "power_w", "power_w", "power_w", "power_w",
+            "meter_id", "zone", "@timestamp", "@timestamp", "@timestamp",
+            "meter_id", "zone", "power_w", "@timestamp",
+        )
+        for position, (record, field) in enumerate(zip(cases, fields, strict=True), 1):
+            with self.subTest(case=position, field=field):
+                response = self.upload("power-invalid.json", json.dumps(record).encode())
+                self.assertEqual(response.status_code, 400, response.json)
+                self.assertIn(field, response.json["error"])
+        response = self.upload("power-invalid.json", raw)
+        self.assertEqual(response.status_code, 400, response.json)
+        self.assertIn("Log 1", response.json["error"])
+        self.send_log.assert_not_called()
+
     def test_upload_size_and_unsupported_extension(self):
         from routes.upload_routes import MAX_UPLOAD_BYTES
 
@@ -175,3 +219,10 @@ class ImportTests(TestCase):
             self.assertEqual(self.client.get("/api/uploads?limit=0").status_code, 400)
         with patch("routes.upload_routes.get_upload_history", side_effect=ConnectionFailure):
             self.assertEqual(self.client.get("/api/uploads").status_code, 503)
+
+    def test_invalid_csv_quoting_is_rejected_before_logstash(self):
+        bad_csv = b'sensor_id,zone,temperature,humidity,log_type\ns,"unclosed,24,50,temperature'
+        response = self.upload("invalid.csv", bad_csv)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("CSV invalide", response.json["error"])
+        self.send_log.assert_not_called()
